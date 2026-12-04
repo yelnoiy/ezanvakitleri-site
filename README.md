@@ -6,7 +6,9 @@ Namaz vakitleri uygulamasının sitesi. Statik: sunucu, derleme ya da bağımlı
 - `style.css`, `script.js` — tasarım ve etkileşim (kütüphane kullanılmıyor)
 - `surahs.json`, `surah-1.json` … `surah-114.json` — Tevhid meali verisi (114 sûre, 6.236 ayet, 396 dipnot)
 - `shots/` — uygulama ekran görüntüleri
-- `ezanvakitleri.apk` — Android uygulaması (v5.1)
+- `ezanvakitleri.apk` — yerel kopya. Sitedeki indirme düğmesi GitHub Releases'teki dosyayı kullanır:
+  https://github.com/yelnoiy/ezanvakitleri-site/releases/download/v5.1/ezanvakitleri.apk
+  (GitHub Pages büyük ikili dosyaları bayat önbellekle servis edebildiği için APK Pages yerine Releases'te.)
 
 ## GitHub Pages
 
