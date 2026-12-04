@@ -4,7 +4,7 @@
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>Ezan Vakitleri — Namaz vakitleri, Tevhid mealli Kur'an, kıble</title>
-<meta name="description" content="Namaz vakitleri, kıble, zikirler ve Tevhid mealli Kur'an-ı Kerim. Android uygulamasını ücretsiz indir; meal, Arapça metin ve dipnotlar internette de okunabilir."/>
+<meta name="description" content="Namaz vakitleri, kıble, zikirler ve ezan hatırlatmaları. Android uygulamasını ücretsiz indir; vakitleri, kıbleyi ve zikirleri tek ekranda takip et."/>
 <meta name="theme-color" content="#050a18"/>
 <meta property="og:title" content="Ezan Vakitleri — Namaz vakitleri ve Tevhid mealli Kur'an"/>
 <meta property="og:description" content="Vakitler, kıble, zikirler ve 114 sûrenin tamamı: Arapça metin, Türkçe meal ve dipnotlar."/>
@@ -29,7 +29,6 @@
     <nav class="nav-links" aria-label="Ana menü">
       <a href="#ozellikler">Özellikler</a>
       <a href="#ekranlar">Ekranlar</a>
-      <a href="#kuran">Kur'an &amp; Meal</a>
       <a href="#kurulum">Kurulum</a>
     </nav>
     <a class="btn btn-primary btn-sm" href="#indir">
@@ -45,21 +44,21 @@
     <div class="hero-copy">
       <p class="kicker"><span class="dot"></span> v5.1 · Tevhid mealli yeni sürüm</p>
       <h1>Namaz vaktin,<br/><em>her an yanında.</em></h1>
-      <p class="lead">İmsak, öğle, ikindi, akşam, yatsı — kalan süre, kıble, zikirler ve 114 sûrenin tamamı tek uygulamada. Kur'an'ı Arapça metni, Türkçe meali ve dipnotlarıyla oku.</p>
+      <p class="lead">İmsak, öğle, ikindi, akşam, yatsı — kalan süre, kıble, hicri takvim ve zikirler tek uygulamada. Vakit hatırlatmaları ve ezan sesiyle ibadetini aksatmadan sürdür.</p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="https://github.com/yelnoiy/ezanvakitleri-site/releases/download/v5.1/ezanvakitleri.apk" rel="noopener">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8.5 8 3h8l2 5.5M7 17h10a3 3 0 0 0 3-3v-3a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v3a3 3 0 0 0 3 3Zm2.5-6h.01M15.5 11h.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
           Android APK İndir
           <span class="btn-meta">4,6 MB</span>
         </a>
-        <a class="btn btn-ghost" href="#kuran">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5V5.5Zm4 3h8M8 12h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
-          Meali tarayıcıda oku
+        <a class="btn btn-ghost" href="#ekranlar">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.6" stroke="currentColor" stroke-width="1.8" fill="none"/><path d="M11 18.6h2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          Ekranları gör
         </a>
       </div>
       <ul class="hero-facts">
-        <li><strong>6.236</strong> ayet · Türkçe meal</li>
-        <li><strong>396</strong> dipnot</li>
+        <li><strong>6</strong> vakit · otomatik</li>
+        <li><strong>Kıble</strong> · pusula</li>
         <li><strong>Ücretsiz</strong> · reklamsız</li>
       </ul>
     </div>
@@ -176,45 +175,6 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
       </button>
       <div class="g-dots" id="gDots"></div>
-    </div>
-  </section>
-
-  <!-- KUR'AN / MEAL -->
-  <section class="section wrap" id="kuran">
-    <div class="sec-head rv">
-      <p class="eyebrow">Tevhid meali</p>
-      <h2>Kur'an'ı burada da okuyabilirsin</h2>
-      <p class="sec-sub">Arapça metin, Türkçe meal ve dipnotlar — uygulamadaki verinin aynısı. Sûre seç, ayet ayet oku.</p>
-    </div>
-
-    <div class="reader rv">
-      <aside class="reader-side">
-        <label class="search">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.8" fill="none"/><path d="m16 16 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-          <input id="surahSearch" type="search" placeholder="Sûre ara: kehf, yasin, 18…" autocomplete="off"/>
-        </label>
-        <ol class="surah-list" id="surahList" aria-label="Sûreler"></ol>
-      </aside>
-
-      <article class="reader-main" id="readerMain">
-        <div class="reader-empty" id="readerEmpty">
-          <p>Soldan bir sûre seç.</p>
-          <button class="btn btn-ghost btn-sm" id="openFatiha" type="button">Fâtiha ile başla</button>
-        </div>
-        <div class="reader-body" id="readerBody" hidden>
-          <header class="surah-head">
-            <div>
-              <h3 id="surahTitle">—</h3>
-              <p class="surah-meta" id="surahMeta"></p>
-            </div>
-            <p class="surah-ar" id="surahAr" lang="ar" dir="rtl"></p>
-          </header>
-          <p class="surah-about" id="surahAbout" hidden></p>
-          <p class="besmele" id="besmele" lang="ar" dir="rtl" hidden></p>
-          <div class="ayahs" id="ayahs"></div>
-          <p class="source-note">Kaynak: <span id="srcName">Tevhid Meali</span> — <a id="srcLink" href="#" rel="noopener" target="_blank">tevhidmeali.com</a></p>
-        </div>
-      </article>
     </div>
   </section>
 
