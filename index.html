@@ -3,146 +3,43 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Ezan Vakitleri: namaz vakitleri, Tevhid mealli Kur'an, kıble</title>
-<meta name="description" content="Şehrinin namaz vakitlerine bak, Ezan Vakitleri uygulamasını ücretsiz indir. Vakit hatırlatmaları, Tevhid mealli Kur'an, kıble ve zikirler. Reklamsız.">
-<meta name="theme-color" content="#10264a">
-<meta property="og:title" content="Ezan Vakitleri: namaz vakitleri ve Tevhid mealli Kur'an">
-<meta property="og:description" content="Vakitler, kıble, zikirler ve 114 sûrenin tamamı: Arapça metin ve Türkçe meal. Ücretsiz ve reklamsız.">
+<title>Ezan Vakitleri: namaz vakitleri, Tevhid mealli Kur'an, zikirler</title>
+<meta name="description" content="Namaz vakitleri, Tevhid mealli Kur'an, sesli sabah ve akşam zikirleri, kıble. iPhone'da ana ekrana eklenir, Android'de APK ile kurulur. Ücretsiz, reklamsız.">
+<meta name="theme-color" content="#081230">
+<meta property="og:title" content="Ezan Vakitleri">
+<meta property="og:description" content="Vakitler, Tevhid mealli Kur'an, sesli zikirler ve kıble. Ücretsiz ve reklamsız.">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2310264a'/%3E%3Cpath d='M42 20a14 14 0 1 0 0 24 16 16 0 1 1 0-24z' fill='%23ffd9a0'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700&family=Alegreya+Sans:wght@400;500;700&family=Amiri&display=swap">
+<link rel="icon" href="app/icon-192.png">
+<link rel="stylesheet" href="app/vendor/yazi/yazi.css">
 <link rel="stylesheet" href="style.css">
-<script>document.documentElement.className = 'js'</script>
 </head>
 <body>
-<div class="scene" id="scene" aria-hidden="true">
-  <div class="stars" id="stars"></div>
-  <div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div>
-  <svg class="arc" id="arc"></svg>
-  <div class="land" id="land">
-    <svg viewBox="0 0 1600 520">
-      <path class="far" d="M0 150C130 96 230 84 340 118S560 178 690 132 900 70 1040 112s250 62 360 24 150-34 200-20V520H0Z"/>
-      <path class="mid" d="M0 190C170 150 300 190 450 176S760 140 900 168s290 20 420-4 200-10 280 8V520H0Z"/>
-      <g transform="translate(985 172)">
-        <g class="stone"><path d="M-110.5 0V-190L-106 -226L-101.5 -190V0Z M-114 -122h16v5h-16z M-114 -154h16v5h-16z"/><path d="M101.5 0V-190L106 -226L110.5 -190V0Z M98 -122h16v5h-16z M98 -154h16v5h-16z"/>
-          <path d="M-84 4V-50H84V4Z M-56 -50V-72H56V-50Z M-50 -72A50 47 0 0 1 50 -72Z M-84 -50A24 22 0 0 1 -36 -50Z M36 -50A24 22 0 0 1 84 -50Z"/>
-          <path d="M-1.2 -118h2.4v-16h-2.4z"/><path d="M4 -143a6 6 0 1 0 0 8 5 5 0 1 1 0 -8z"/></g>
-        <g class="lit"><path d="M-43.0 -54v-8.0a3.0 3.0 0 0 1 6 0v8.0z"/><path d="M-27.0 -54v-8.0a3.0 3.0 0 0 1 6 0v8.0z"/><path d="M-11.0 -54v-8.0a3.0 3.0 0 0 1 6 0v8.0z"/><path d="M5.0 -54v-8.0a3.0 3.0 0 0 1 6 0v8.0z"/><path d="M21.0 -54v-8.0a3.0 3.0 0 0 1 6 0v8.0z"/><path d="M37.0 -54v-8.0a3.0 3.0 0 0 1 6 0v8.0z"/><path d="M-68.0 -24v-11.0a4.0 4.0 0 0 1 8 0v11.0z"/><path d="M-46.0 -24v-11.0a4.0 4.0 0 0 1 8 0v11.0z"/><path d="M38.0 -24v-11.0a4.0 4.0 0 0 1 8 0v11.0z"/><path d="M60.0 -24v-11.0a4.0 4.0 0 0 1 8 0v11.0z"/><path d="M-10.0 4v-26.0a10.0 10.0 0 0 1 20 0v26.0z"/></g>
-      </g>
-      <path class="near" d="M0 262C220 206 420 216 640 236s360-56 560-44 280 48 400 34V520H0Z"/>
-    </svg>
-  </div>
-</div>
+<div class="gok" id="gok" aria-hidden="true"></div>
 
-<header class="bar">
-  <a class="brand" href="#vakitler">
-    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M22 8.5a9 9 0 1 0 0 15 10.5 10.5 0 1 1 0-15Z" fill="currentColor"/></svg>
-    Ezan Vakitleri
-  </a>
-  <a class="glass pill get" id="get" href="ezanvakitleri-v6.3.apk" download>APK indir</a>
+<header>
+  <img src="app/icon-180.png" alt="" width="40" height="40">
+  <strong>Ezan Vakitleri</strong>
+  <div class="renkler" id="renkler" role="group" aria-label="Renk teması"></div>
 </header>
 
-<main id="stage">
-  <section class="panel" id="vakitler" aria-label="Vakitler">
-    <div class="hero">
-      <h1>Namaz vaktin, her an yanında.</h1>
-      <div class="count">
-        <p id="nextName">Sıradaki vakit</p>
-        <p class="left" id="left">--:--:--</p>
-      </div>
+<main>
+  <section class="soz" id="soz">
+    <div id="yazi" aria-live="polite"><h1></h1><p></p></div>
+    <div class="kur">
+      <a class="hap ana" id="ac" href="app/">Uygulamayı aç</a>
+      <a class="hap" id="iphone" href="app/?ekle">iPhone'a ekle</a>
+      <a class="hap" id="android" href="ezanvakitleri-v6.3.apk" download>Android APK</a>
     </div>
-    <div class="slot" id="slot"></div>
-    <div class="glass today" data-lens>
-      <div class="where">
-        <label for="city">Şehir</label>
-        <select id="city"></select>
-        <span id="date"></span>
-      </div>
-      <div class="times" id="times" role="group" aria-label="Günün vakitleri"></div>
-    </div>
-    <p class="fine">Diyanet yöntemiyle hesaplanır, bir iki dakika fark olabilir.</p>
-  </section>
-
-  <section class="panel" id="uygulama" aria-label="Uygulama">
-    <h2>Uygulamanın içi</h2>
-    <div class="deck" id="deck">
-        <figure class="phone">
-          <img src="shots/vakitler.jpg" alt="Vakitler ekranı: akşama kalan süre ve günün altı vakti" width="780" height="1618" draggable="false">
-          <figcaption><h3>Vakitler</h3><p>Sıradaki vakte ne kadar kaldığını açılış ekranında görürsün. Vakit girmeden haber verir, istersen ezan okur.</p></figcaption>
-        </figure>
-        <figure class="phone">
-          <img src="shots/takvim-kible.jpg" alt="Takvim ekranı: haftanın günleri, aylık vakit takvimi ve günün ayeti" width="780" height="1618" draggable="false">
-          <figcaption><h3>Takvim ve kıble</h3><p>Ayın bütün vakitleri hicri tarihleriyle birlikte. Yan sekmede kıble pusulası ve tarih dönüştürücü.</p></figcaption>
-        </figure>
-        <figure class="phone">
-          <img src="shots/kuran.jpg" alt="Kur'an ekranı: arama kutuları ve sûre listesi" width="780" height="1618" draggable="false">
-          <figcaption><h3>Kur'an</h3><p>Sûre adına göre bul ya da mealde kelime ara. Yedi kâriden dilediğini dinle.</p></figcaption>
-        </figure>
-        <figure class="phone">
-          <img src="shots/meal.jpg" alt="Rahman sûresi okuma ekranı: Arapça metin ve Türkçe meal" width="780" height="1618" draggable="false">
-          <figcaption><h3>Tevhid meali</h3><p>Her ayetin altında Türkçe meali. Dinle, kopyala, paylaş, yazıyı büyüt.</p></figcaption>
-        </figure>
-        <figure class="phone">
-          <img src="shots/zikirler.jpg" alt="Zikirler ekranı: oynatıcı ve Giriş Duası" width="780" height="1618" draggable="false">
-          <figcaption><h3>Zikirler</h3><p>Sabah ve akşam zikirlerini sırayla oku ya da dinle. Hısnül Müslim duaları da burada.</p></figcaption>
-        </figure>
-        <figure class="phone">
-          <img src="shots/araclar.jpg" alt="Araçlar ekranı: namaz takibi ve haftalık istatistik" width="780" height="1618" draggable="false">
-          <figcaption><h3>Takip ve tesbih</h3><p>Kıldığın namazları işaretle, hatmini cüz cüz takip et. Tesbih sayacı ve Esma-ül Hüsna da burada.</p></figcaption>
-        </figure>
-        <figure class="phone">
-          <img src="shots/ayarlar.jpg" alt="Ayarlar ekranı: beş renk teması" width="780" height="1618" draggable="false">
-          <figcaption><h3>Görünüm</h3><p>Beş renk, her biri için gece ve gündüz görünümü.</p></figcaption>
-        </figure>
-    </div>
-    <div class="deck-nav">
-      <button class="glass round" id="prev" aria-label="Önceki ekran"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-      <div class="glass caption" id="caption" aria-live="polite"></div>
-      <button class="glass round" id="next" aria-label="Sonraki ekran"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-    </div>
-  </section>
-
-  <section class="panel" id="kuran" aria-label="Kur'an">
-    <blockquote>
-      <p class="ar" lang="ar" dir="rtl"><span style="--i:0">اِنَّ</span> <span style="--i:1">الصَّلٰوةَ</span> <span style="--i:2">كَانَتْ</span> <span style="--i:3">عَلَى</span> <span style="--i:4">الْمُؤْمِنِينَ</span> <span style="--i:5">كِتَابًا</span> <span style="--i:6">مَوْقُوتًا</span></p>
-      <p class="tr">Şüphesiz ki namaz, belirlenmiş vakitler içinde müminlere farz kılınmıştır.</p>
-      <footer>Nisâ sûresi, 103. ayetten</footer>
-    </blockquote>
-    <div class="glass note"><p>114 sûre ve 6.236 ayet, <a href="https://tevhidmeali.com" rel="noopener">Tevhid Meali</a> ile birlikte uygulamanın içinde. Okumak için internet gerekmez.</p></div>
-  </section>
-
-  <section class="panel" id="indir" aria-label="İndir">
-    <h2>Telefonuna kur</h2>
-    <div class="choose">
-      <a class="glass pill big" href="ezanvakitleri-v6.3.apk" download data-lens>Android: APK'yı indir</a>
-      <a class="glass pill big alt" href="app/?ekle" data-lens>iPhone: ana ekrana ekle</a>
-    </div>
-    <p class="meta">Android 6.0 ve üstü, sürüm 6.3, 4,6 MB. iPhone'da indirme yok, <a href="app/">tarayıcıda açılır</a>.</p>
-    <ol class="glass steps" aria-label="Android kurulumu">
-      <li><strong>Android'de dosyayı indir.</strong> İndirilenler klasörüne gelir.</li>
-      <li><strong>Aç ve izin ver.</strong> Android bir kez kurulum izni ister.</li>
-      <li><strong>Konumu ve bildirimleri aç.</strong> Hatırlatmalar başlar.</li>
-    </ol>
-    <details class="glass old">
-      <summary>Eski sürüm (5.1) yüklüyse önce bunu oku</summary>
-      <p>6.3 onun üzerine kurulmaz, önce eskisini kaldırman gerekir. Kayıtların silinmesin diye kaldırmadan önce ayarlardaki “Yedek İndir” düğmesini kullan, sonra yeni sürümde geri yükle.</p>
+    <details class="not">
+      <summary>APK nasıl kurulur?</summary>
+      <p>Dosyayı indirip aç, Android bir kez kurulum izni ister. Telefonunda eski 5.1 sürümü varsa önce ayarlarından yedek al ve onu kaldır, yoksa yenisi kurulmaz. Android 6.0 ve üstü, 4,6 MB. APK şimdilik önceki görünümde.</p>
     </details>
   </section>
+
+  <div class="telefon"><div class="ekran" id="ekran"><iframe id="canli" src="app/" title="Uygulamanın canlı önizlemesi" allow="geolocation; autoplay; accelerometer; gyroscope; magnetometer; screen-wake-lock"></iframe></div></div>
 </main>
 
-<nav class="dock" id="dock" aria-label="Bölümler">
-  <div class="dock-bg glass" data-lens></div>
-  <div class="lens" id="lens"></div>
-  <a href="#vakitler"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h18M6 18a6 6 0 0 1 12 0M12 5v3M4.5 9.5l2 2M19.5 9.5l-2 2"/></svg>Vakitler</a>
-  <a href="#uygulama"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM11 18h2"/></svg>Uygulama</a>
-  <a href="#kuran"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2.5-1.6-5-2-9-2v14c4 0 6.5.4 9 2 2.5-1.6 5-2 9-2V4c-4 0-6.5.4-9 2ZM12 6v14"/></svg>Kur'an</a>
-  <a href="#indir"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0 4.5-4.500M12 15l-4.5-4.500M5 20h14"/></svg>İndir</a>
-</nav>
-
-<svg width="0" height="0" class="defs" aria-hidden="true"><defs id="defs"></defs></svg>
-<script src="vendor/adhan.min.js"></script>
+<nav class="rihtim" id="rihtim" aria-label="Uygulamanın bölümleri"><i id="damla"></i></nav>
 <script src="script.js"></script>
 </body>
 </html>

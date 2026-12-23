@@ -51,6 +51,7 @@
   var row = function (el) { return el && el.closest('.setting-row'); };
   var hide = function (el) { if (el) el.style.display = 'none'; };
   var note = function (id, text) { var r = row($(id)), n = r && r.querySelector('div > div + div'); if (n) n.textContent = text; };
+  if (window.AuraNative) return; /* APK'da her şey çalışır */
   hide(row($('fajr-toggle')));
   hide(row(document.querySelector('.fajr-seg')));
   hide($('diag-card'));
@@ -65,7 +66,7 @@
 
   var toggle = window.toggleNotifications;
   window.toggleNotifications = function () {
-    if (ios && !standalone && !('Notification' in window)) { say('Bildirim için önce ana ekrana ekle', 'fa-mobile-screen'); open(); return; }
+    if (ios && !standalone && !('Notification' in window)) { say('Bildirim için önce ana ekrana ekle', 'fa-mobile-screen'); if (!standalone) open(); return; }
     return toggle();
   };
 
@@ -85,7 +86,7 @@
   };
 
   /* ---------- Ana ekrana ekle ---------- */
-  if (standalone) return;
+  if (standalone || window.top !== window) return;
   var LIMIT = 'Ezan, bildirim ve hatırlatmalar uygulama açıkken çalışır. Kapalıyken ezan okumaz.';
   var STEP = function (icon, text) { return '<li><svg viewBox="0 0 24 24" aria-hidden="true">' + icon + '</svg><div>' + text + '</div></li>'; };
   var steps = ios
@@ -117,8 +118,8 @@
     card.style.marginBottom = '18px';
     card.innerHTML = '<div class="section-label"><i class="fa-solid fa-mobile-screen"></i> Ana Ekrana Ekle</div><p>Uygulama gibi tam ekran açılsın, internet yokken de çalışsın.</p><button class="backup-btn primary" type="button"><i class="fa-solid fa-plus"></i> Nasıl eklenir?</button>';
     card.querySelector('button').onclick = install;
-    var page = settings.parentElement, first = page.querySelector('.glass-card');
-    page.insertBefore(card, first);
+    var page = settings.parentElement;
+    page.insertBefore(card, page.firstChild);
   }
   var seen = false; try { seen = localStorage.getItem('kurGoruldu') === '1'; } catch (e) {}
   if (/[?&]ekle\b/.test(location.search)) setTimeout(open, 500);

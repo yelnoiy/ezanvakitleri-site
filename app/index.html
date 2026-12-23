@@ -11,9 +11,8 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-title" content="Ezan Vakitleri">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <link rel="stylesheet" href="web.css">
     <!-- Yerel fontlar ve ikonlar (çevrimdışı da çalışır) -->
-    <link rel="stylesheet" href="vendor/fonts/fonts.css">
+    <link rel="stylesheet" href="vendor/yazi/yazi.css">
     <link rel="stylesheet" href="vendor/fontawesome/css/all.min.css">
     <link rel="icon" type="image/png" href="icon-192.png">
     <link rel="apple-touch-icon" href="icon-180.png">
@@ -2842,7 +2841,7 @@ body { padding-bottom: calc(118px + env(safe-area-inset-bottom, 0px)); }
 </head>
 <body>
 
-<canvas id="particle-canvas"></canvas>
+<div class="gok" aria-hidden="true"></div><div class="tavan"></div>
 
 <div id="city-suggestions" class="city-suggestions"></div>
 
@@ -2863,63 +2862,31 @@ body { padding-bottom: calc(118px + env(safe-area-inset-bottom, 0px)); }
 
 <div id="home" class="page active">
     <div class="container">
-        <div class="header-top">
-            <div class="header-location">
-                <div class="greeting-text" id="greeting-msg">Hayırlı Günler</div>
-                <div class="city-row">
-                    <div class="city-info">
-                        <div class="city-name" id="city-name-home"><span id="city-title">Konya</span></div>
-                        <div class="city-sub" id="city-sub" hidden></div>
-                    </div>
-                </div>
+        <div class="ust">
+            <button class="yer" id="yer-btn" aria-label="Şehri değiştir">
+                <span class="city-name" id="city-name-home"><span id="city-title">Konya</span></span>
+                <small id="home-date-meta"><span id="home-date">—</span> · <span id="home-hijri"></span></small>
+            </button>
+            <button class="hdr-btn" id="btn-gps-header" onclick="useMyLocation()" title="Konumumu kullan (GPS)" aria-label="Konumumu kullan (GPS)"><i class="fa-solid fa-location-crosshairs"></i><span class="hdr-btn-label">Konum</span></button>
+            <button class="hdr-btn" id="quick-theme-toggle" onclick="toggleTheme()" title="Gündüz görünümüne geç" aria-label="Gündüz görünümüne geç" aria-pressed="false"><i class="fa-solid fa-sun" id="quick-theme-icon"></i><span class="hdr-btn-label">Tema</span></button>
+            <button class="hdr-btn inactive" id="wake-lock-badge" onclick="toggleWakeLock()" title="Ekranı açık tut" aria-label="Ekranı açık tut" aria-pressed="false"><i class="fa-regular fa-lightbulb" id="wake-lock-icon"></i><span class="hdr-btn-label" id="wake-lock-label">Açık Ekran</span></button>
+        </div>
+        <div hidden><span id="greeting-msg"></span><span id="city-sub"></span><span id="date-strip-tag"></span><span id="next-prayer-eyebrow"></span></div>
+
+        <div class="yay">
+            <svg viewBox="0 0 360 178" aria-hidden="true">
+                <path class="iz" d="M18 164C70 -30 290 -30 342 164"/>
+                <path id="timer-progress" pathLength="754" stroke-dasharray="754" stroke-dashoffset="754" d="M18 164C70 -30 290 -30 342 164"/>
+                <g id="cisim"><circle class="isilti" r="24"/><circle class="cisim" id="gunes" r="11"/><path class="cisim" id="ay" d="M5 -11.5a13 13 0 1 0 0 23 14.5 14.5 0 0 1 0 -23z"/></g>
+            </svg>
+            <div class="sayac">
+                <p><span id="next-label">…</span> <span id="next-vakit-time">--:--</span></p>
+                <div id="time-left">00:00:00</div>
+                <p id="timer-caption">Kalan Süre</p>
             </div>
         </div>
 
-        <div class="header-actions">
-            <button class="hdr-btn" id="btn-gps-header" onclick="useMyLocation()" title="Konumumu kullan (GPS)" aria-label="Konumumu kullan (GPS)">
-                <i class="fa-solid fa-location-crosshairs"></i><span class="hdr-btn-label">Konum</span>
-            </button>
-            <button class="hdr-btn" id="quick-theme-toggle" onclick="toggleTheme()" title="Gündüz görünümüne geç" aria-label="Gündüz görünümüne geç" aria-pressed="false">
-                <i class="fa-solid fa-sun" id="quick-theme-icon"></i><span class="hdr-btn-label">Tema</span>
-            </button>
-            <button class="hdr-btn inactive" id="wake-lock-badge" onclick="toggleWakeLock()" title="Ekranı açık tut" aria-label="Ekranı açık tut" aria-pressed="false">
-                <i class="fa-regular fa-lightbulb" id="wake-lock-icon"></i><span class="hdr-btn-label" id="wake-lock-label">Açık Ekran</span>
-            </button>
-        </div>
-
-        <div class="glass-card prayer-hero-card">
-            <div class="hero-top">
-                <div class="section-label"><i class="fa-solid fa-mosque"></i> <span id="next-prayer-eyebrow">Sıradaki Vakit</span></div>
-            </div>
-
-            <div class="timer-circle">
-                <svg width="260" height="260" viewBox="0 0 260 260" preserveAspectRatio="xMidYMid meet" style="position: absolute; transform: rotate(-90deg);">
-                    <circle id="timer-track" cx="130" cy="130" r="120" stroke="rgba(255,255,255,0.05)" stroke-width="10" fill="none"/>
-                    <circle id="timer-progress" cx="130" cy="130" r="120" stroke="url(#timerGradient)" stroke-width="10" stroke-dasharray="754" stroke-dashoffset="754" stroke-linecap="round" fill="none" style="transition: stroke-dashoffset 1s linear;"/>
-                    <defs>
-                        <linearGradient id="timerGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-                            <stop offset="0%" stop-color="#c9a84c" id="grad-stop-1"/>
-                            <stop offset="100%" stop-color="#e8c97a" id="grad-stop-2"/>
-                        </linearGradient>
-                    </defs>
-                </svg>
-                
-                <div class="timer-info">
-                    <div class="next-vakit-name" id="next-label">YÜKLENİYOR...</div>
-                    <div id="time-left">00:00:00</div>
-                    <div class="timer-caption"><span id="timer-caption">Kalan Süre</span><span class="timer-at" id="next-vakit-time">--:--</span></div>
-                </div>
-            </div>
-
-            <div class="date-strip" id="home-date-meta" title="Bugünün tarihi">
-                <div class="date-strip-icon"><i class="fa-regular fa-calendar"></i></div>
-                <div class="date-strip-copy">
-                    <b id="home-date">—</b>
-                    <span id="home-hijri">Hicri tarih</span>
-                </div>
-                <span class="date-strip-tag" id="date-strip-tag">Bugün</span>
-            </div>
-
+        <div class="glass-card">
             <div class="vakit-grid" id="vakit-container">
                 <div class="vakit-box aura-skeleton" aria-hidden="true"></div>
                 <div class="vakit-box aura-skeleton" aria-hidden="true"></div>
@@ -2929,7 +2896,6 @@ body { padding-bottom: calc(118px + env(safe-area-inset-bottom, 0px)); }
                 <div class="vakit-box aura-skeleton" aria-hidden="true"></div>
             </div>
         </div>
-
     </div>
 </div>
 
@@ -3076,7 +3042,7 @@ body { padding-bottom: calc(118px + env(safe-area-inset-bottom, 0px)); }
                     </div>
                     <div id="tasbih-display" class="tasbih-display" style="display:none;">0</div>
                     <div class="tasbih-ring-wrap">
-                        <svg class="tasbih-ring-svg" width="120" height="120">
+                        <svg class="tasbih-ring-svg" viewBox="0 0 120 120">
                             <defs>
                                 <linearGradient id="tasbihRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
                                     <stop offset="0%" stop-color="var(--gold-dk)"/>
@@ -3237,117 +3203,7 @@ body { padding-bottom: calc(118px + env(safe-area-inset-bottom, 0px)); }
     </div>
 </div>
 
-<div id="zikirler" class="page">
-    <div class="container">
-        <!-- Başlık -->
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
-            <div>
-                <h2 style="font-family:var(--font-d); font-weight:600; margin:0; font-size:1.9rem; letter-spacing:0.01em;">Zikirler</h2>
-                <p style="color:var(--text-muted); font-size:0.78rem; margin:4px 0 0; font-family:var(--font-b);">Sabah &amp; Akşam Zikirleri</p>
-            </div>
-            <button onclick="toggleHisnul()" class="hisnul-trigger-btn">
-                <i class="fa-solid fa-book-open"></i> Hısnül
-            </button>
-        </div>
-
-        <!-- Ses Oynatıcı -->
-        <div class="glass-card zikir-player-card" style="margin-bottom:16px;">
-            <div style="display:flex; align-items:center; gap:14px; margin-bottom:18px;">
-                <div class="zikir-album-art" id="zikir-album-art-el">
-                    <i class="fa-solid fa-star-and-crescent"></i>
-                    <div class="zikir-album-pulse"></div>
-                </div>
-                <div style="flex:1; min-width:0;">
-                    <div id="zikir-now-title" style="font-family:var(--font-d); font-weight:600; font-size:1.1rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; letter-spacing:0.01em;">Sabah ve Akşam Zikirleri</div>
-                    <div id="zikir-now-sub" style="font-size:0.75rem; color:var(--text-muted); font-family:var(--font-b); margin-top:2px;">Dinlemeye hazır</div>
-                    <div class="waveform-wrap" id="zikir-waveform">
-                        <div class="waveform-bar" style="height:4px;"></div>
-                        <div class="waveform-bar" style="height:10px;"></div>
-                        <div class="waveform-bar" style="height:7px;"></div>
-                        <div class="waveform-bar" style="height:14px;"></div>
-                        <div class="waveform-bar" style="height:6px;"></div>
-                    </div>
-                </div>
-                <div id="zikir-loading-spinner" style="display:none;">
-                    <i class="fa-solid fa-spinner fa-spin" style="color:var(--gold); font-size:1.1rem;"></i>
-                </div>
-            </div>
-
-            <div class="zikir-progress-wrap" id="zikir-progress-wrap" onclick="zikirSeekByClick(event)">
-                <div class="zikir-progress-bg">
-                    <div class="zikir-progress-fill" id="zikir-progress-fill" style="width:0%"></div>
-                    <div class="zikir-progress-thumb" id="zikir-progress-thumb" style="left:0%"></div>
-                </div>
-            </div>
-
-            <div style="display:flex; justify-content:space-between; margin:6px 2px 18px; font-size:0.75rem; color:var(--text-muted); font-weight:600; font-variant-numeric:tabular-nums; font-family:var(--font-b);">
-                <span id="zikir-cur-time">0:00</span>
-                <span id="zikir-dur-time">--:--</span>
-            </div>
-
-            <div style="display:flex; justify-content:center; align-items:center; gap:18px;">
-                <button class="zikir-ctrl-btn" onclick="zikirPrevItem()">
-                    <i class="fa-solid fa-backward-step" style="font-size:1.1rem;"></i>
-                </button>
-                <button class="zikir-ctrl-btn" onclick="zikirSeek(-5)">
-                    <i class="fa-solid fa-rotate-left"></i>
-                    <span style="font-size:0.55rem; font-weight:800; display:block; margin-top:1px;">5</span>
-                </button>
-                <button id="play-zikir-btn" onclick="toggleZikirAudio()" class="zikir-play-btn">
-                    <i class="fa-solid fa-play" id="zikir-play-icon"></i>
-                </button>
-                <button class="zikir-ctrl-btn" onclick="zikirSeek(5)">
-                    <i class="fa-solid fa-rotate-right"></i>
-                    <span style="font-size:0.55rem; font-weight:800; display:block; margin-top:1px;">5</span>
-                </button>
-                <button class="zikir-ctrl-btn" onclick="zikirNextItem()">
-                    <i class="fa-solid fa-forward-step" style="font-size:1.1rem;"></i>
-                </button>
-            </div>
-
-            <div id="zikir-error-msg" style="display:none; margin-top:14px; background:rgba(224,92,74,0.1); border:1px solid rgba(224,92,74,0.3); border-radius:12px; padding:10px 14px; font-size:0.8rem; color:var(--red); font-weight:600; text-align:center;">
-                <i class="fa-solid fa-wifi" style="margin-right:6px;"></i>
-                <span id="zikir-error-text">Ses yüklenemedi.</span>
-            </div>
-            <div id="zikir-buffer-bar" style="display:none; margin-top:10px; border-radius:4px; overflow:hidden; height:3px; background:rgba(255,255,255,0.05);">
-                <div class="zikir-buffer-anim"></div>
-            </div>
-        </div>
-
-        <!-- Aktif Zikir Büyük Kart -->
-        <div class="glass-card zikir-active-card" id="zikir-active-card">
-            <!-- Sayfa göstergesi -->
-            <div class="zikir-card-nav">
-                <button class="zikir-nav-arrow" onclick="zikirPrevItem()" id="zikir-prev-btn">
-                    <i class="fa-solid fa-chevron-left"></i>
-                </button>
-                <div class="zikir-card-pager" id="zikir-pager">
-                    <!-- noktalar JS ile dolacak -->
-                </div>
-                <button class="zikir-nav-arrow" onclick="zikirNextItem()" id="zikir-next-btn">
-                    <i class="fa-solid fa-chevron-right"></i>
-                </button>
-            </div>
-
-            <!-- İçerik -->
-            <div class="zikir-card-body" id="zikir-card-body">
-                <div class="zikir-card-meta" id="zikir-card-meta">
-                    <span class="zikir-time-badge" id="zikir-card-time">00:00</span>
-                    <span class="zikir-category-badge" id="zikir-card-cat">—</span>
-                    <span class="zikir-card-index" id="zikir-card-index">1 / 22</span>
-                </div>
-                <div class="zikir-card-title" id="zikir-card-title">Giriş Duası</div>
-                <div class="zikir-card-text" id="zikir-card-text">Yükleniyor...</div>
-            </div>
-
-            <!-- Swipe ipucu -->
-            <div class="zikir-swipe-hint" id="zikir-swipe-hint">
-                <i class="fa-solid fa-hand-pointer"></i> Kaydır veya ok tuşlarını kullan
-            </div>
-        </div>
-
-    </div>
-</div>
+<div id="zikirler" class="page"></div>
 
 <div id="hisnul-panel">
     <div class="hisnul-header">
@@ -3360,7 +3216,7 @@ body { padding-bottom: calc(118px + env(safe-area-inset-bottom, 0px)); }
         <button class="hisnul-filter-btn active" id="hisnul-filter-all" onclick="setHisnulFilter('all')"><i class="fa-solid fa-list"></i> Tümü</button>
         <button class="hisnul-filter-btn" id="hisnul-filter-fav" onclick="setHisnulFilter('fav')"><i class="fa-solid fa-star"></i> Favoriler</button>
     </div>
-    <div style="padding: 0 25px 14px;">
+    <div class="hisnul-ara">
         <input type="text" id="hisnul-search" class="search-input" style="padding: 12px 16px 12px 42px; font-size: 0.85rem;" placeholder="Dua ara..." oninput="renderHisnul()">
         <i class="fa-solid fa-magnifying-glass" style="position:absolute; margin-top:-38px; margin-left:14px; color:var(--text-muted); font-size:0.85rem;"></i>
     </div>
@@ -3389,7 +3245,7 @@ body { padding-bottom: calc(118px + env(safe-area-inset-bottom, 0px)); }
                 <div class="theme-option active-theme" data-theme-id="sand" onclick="applyAppTheme('sand', this)">
                     <div class="theme-swatch" data-swatch="sand"></div>
                     <div class="theme-copy">
-                        <div class="theme-name">Celestial Sand</div>
+                        <div class="theme-name">Kandil</div>
                         <div class="theme-sub">Orijinal · Altın &amp; Çöl</div>
                     </div>
                     <div class="theme-check"><i class="fa-solid fa-check"></i></div>
@@ -3397,7 +3253,7 @@ body { padding-bottom: calc(118px + env(safe-area-inset-bottom, 0px)); }
                 <div class="theme-option" data-theme-id="ocean" onclick="applyAppTheme('ocean', this)">
                     <div class="theme-swatch" data-swatch="ocean"></div>
                     <div class="theme-copy">
-                        <div class="theme-name">Ocean Night</div>
+                        <div class="theme-name">Deniz</div>
                         <div class="theme-sub">Derin mavi · Teal &amp; Cyan</div>
                     </div>
                     <div class="theme-check"><i class="fa-solid fa-check"></i></div>
@@ -3405,7 +3261,7 @@ body { padding-bottom: calc(118px + env(safe-area-inset-bottom, 0px)); }
                 <div class="theme-option" data-theme-id="emerald" onclick="applyAppTheme('emerald', this)">
                     <div class="theme-swatch" data-swatch="emerald"></div>
                     <div class="theme-copy">
-                        <div class="theme-name">Emerald Mosque</div>
+                        <div class="theme-name">Zümrüt</div>
                         <div class="theme-sub">Yeşil · İslami klasik</div>
                     </div>
                     <div class="theme-check"><i class="fa-solid fa-check"></i></div>
@@ -3413,7 +3269,7 @@ body { padding-bottom: calc(118px + env(safe-area-inset-bottom, 0px)); }
                 <div class="theme-option" data-theme-id="rose" onclick="applyAppTheme('rose', this)">
                     <div class="theme-swatch" data-swatch="rose"></div>
                     <div class="theme-copy">
-                        <div class="theme-name">Rose Dusk</div>
+                        <div class="theme-name">Gül</div>
                         <div class="theme-sub">Gül pembesi · Zarif &amp; soft</div>
                     </div>
                     <div class="theme-check"><i class="fa-solid fa-check"></i></div>
@@ -3421,7 +3277,7 @@ body { padding-bottom: calc(118px + env(safe-area-inset-bottom, 0px)); }
                 <div class="theme-option" data-theme-id="amber" onclick="applyAppTheme('amber', this)">
                     <div class="theme-swatch" data-swatch="amber"></div>
                     <div class="theme-copy">
-                        <div class="theme-name">Amber Desert</div>
+                        <div class="theme-name">Çöl</div>
                         <div class="theme-sub">Amber · Turuncu &amp; ateş</div>
                     </div>
                     <div class="theme-check"><i class="fa-solid fa-check"></i></div>
@@ -4315,335 +4171,6 @@ body { padding-bottom: calc(118px + env(safe-area-inset-bottom, 0px)); }
         }
     });
 
-        /* --- ZİKİRLER VERİSİ (title + category eklendi) --- */
-    const zikirData = [
-        { time: "00:00", start: 0, title: "Giriş Duası", category: "Başlangıç", text: `"Hamd, yalnızca Allah'adır. Salât ve selâm, kendisinden sonra nebi gelmeyecek olan Muhammed -sallallahu aleyhi ve sellem-'e olsun."` },
-        { time: "00:16", start: 16, title: "Ayete'l Kürsi", category: "Kur'an", text: `<b>Ayete'l Kürsi | Bakara Suresi 255. Ayet</b><br>Allah... O'ndan başka (ibadeti hak eden) hiçbir ilah yoktur. El-Hayy, El-Kayyûm'dur. Ne uyuklama ne de uyku tutar O'nu...` },
-        { time: "01:45", start: 105, title: "İhlas Suresi", category: "Kur'an", text: `<b>İhlas Suresi</b><br>De ki: "O Allah birdir. Es-Samed'dir. Doğurmamış ve doğurulmamıştır. Hiçbir şey O'nun dengi değildir."` },
-        { time: "02:28", start: 148, title: "Felak Suresi", category: "Kur'an", text: `<b>Felak Suresi</b><br>De ki: "Sabahın Rabbine sığınırım. Yarattığı şeylerin şerrinden. Karardığı zaman gecenin şerrinden. Düğümlere üfüren kadınların şerrinden. Ve hasetçinin şerrinden!"` },
-        { time: "03:10", start: 190, title: "Nas Suresi", category: "Kur'an", text: `<b>Nas Suresi</b><br>De ki: "İnsanların Rabbine sığınırım. İnsanların Meliki'ne. İnsanların ilahına. Vesvese veren şerrinden."` },
-        { time: "03:56", start: 236, title: "Sabah Duası", category: "Sabah", text: `"Mülk, Allah'a ait bir halde sabahladık. Hamd Allah'adır. Allah'tan başka hak ilah yoktur. Mülk O'nundur. Hamd O'nadır."` },
-        { time: "05:10", start: 310, title: "Sabah/Akşam Zikri", category: "Günlük", text: `"Allahım! Senin yardımınla sabahlarız ve senin yardımınla akşamlarız. Senin yardımınla yaşar ve senin yardımınla ölürüz."` },
-        { time: "05:30", start: 330, title: "Seyyidü'l İstiğfar", category: "İstiğfar", text: `"Allahım! Sen benim Rabbimsin. Senden başka hak ilah yoktur. Beni sen yarattın ve ben senin kulunum."` },
-        { time: "06:20", start: 380, title: "Şehadet Zikri", category: "Tevhid", text: `"Allahım! Senden başka hak ilah olmayan Allah olduğuna ve Muhammed'in de senin kulun ve resulün olduğuna şahit tutarak sabaha eriştim"` },
-        { time: "06:53", start: 413, title: "Şükür Zikri", category: "Sabah", text: `Sabahın ve gecenin şükrünü eda etmek için yapılan zikir` },
-        { time: "07:14", start: 434, title: "Sığınma Duaları", category: "Koruma", text: `Sağlık, afiyet ve sığınma üzerine dualar` },
-        { time: "07:52", start: 472, title: "Kafil Zikri", category: "Koruma", text: `Kim bu zikri sabahladığında ya da akşamladığında 7 defa yaparsa onu üzen dünya ve ahiret işlerine Allah kafidir.` },
-        { time: "08:09", start: 489, title: "Af Duası", category: "İstiğfar", text: `Allahım! Dünya ve âhirette senden af ve âfiyet dilerim...` },
-        { time: "09:10", start: 550, title: "Yaratıcı Duası", category: "Sabah", text: `Gizli ve âşikarı bilen, göklerin ve yerin yaratıcısı Allahım!` },
-        { time: "09:56", start: 596, title: "Bismillah Zikri", category: "Koruma", text: `İsmiyle yerde ve gökte hiçbir şeyin zarar veremediği Allah'ın adıyla..` },
-        { time: "10:15", start: 615, title: "Rıza Duası", category: "Rıza", text: `Rab olarak Allah'tan, dîn olarak İslam'dan, nebi olarak Muhammed -sallallahu aleyhi ve sellem-'den râzı oldum.` },
-        { time: "10:31", start: 631, title: "Hayy Kayyum", category: "Esma", text: `Ya Hayy, Ya Kayyûm! Senin rahmetinle yardım dilerim. Bütün işlerimi düzelt ve göz açıp kapayınca beni nefsime bırakma.` },
-        { time: "10:53", start: 653, title: "Sabah Tesbih", category: "Sabah", text: `Mülk, Âlemlerin Rabbi Allah'a devamlı âit bir halde sabahladık...` },
-        { time: "11:25", start: 685, title: "İbrahim Milleti", category: "İman", text: `İslâm fıtratı, ihlas kelimesi ve Nebîmiz Muhammed'in dini üzere; hanif ve müslüman olan babamız İbrahim'in milleti üzere sabaha eriştik.` },
-        { time: "11:58", start: 718, title: "Yüz Kez Zikir", category: "Tesbih", text: `Sabahladığı ya da akşamladığı zaman yüz kere bunu söyleyen başkası da daha fazla söylemedikçe kıyamet gününe daha faziletli bir amel getiremez.` },
-        { time: "12:07", start: 727, title: "Subhanallah Zikri", category: "Tesbih", text: `"Bunu günde yüz kere söyleyen, on köle azad etmiş kadar sevap alır. Yüz hasene yazılır, yüz günah silinir. Akşamlayıncaya kadar şeytandan korunur..."` },
-        { time: "12:27", start: 747, title: "Tesbih Duası", category: "Tesbih", text: `Yarattıklarının sayısınca, kendisinin râzı olacağı kadar, arşının ağırlığı ve kelimelerinin çokluğunca hamd ederek Allah'ı tenzih ederim.` },
-        { time: "12:47", start: 767, title: "Sabah Bitişi", category: "Kapanış", text: `Allahım! Senden, faydalı bir ilim, helal bir rızık ve kabul olunan bir amel dilerim. Allah'tan mağfiret diler ve O'na tevbe ederim.` }
-    ];
-
-    /* ===================== ZİKİR HTML5 AUDIO SİSTEMİ ===================== */
-    
-    const ZIKIR_AUDIO_URL = 'https://raw.githubusercontent.com/yelnoi/ezan-vakti-app/main/zikir.mp3';
-    
-    let zikirAudio = null;
-    let zikirPlaying = false;
-    let zikirSyncInterval = null;
-    let zikirAudioReady = false;
-    let zikirProgressDragging = false;
-
-    function initZikirAudio() {
-        if (zikirAudio) return;
-        zikirAudio = new Audio();
-        zikirAudio.preload = 'metadata';
-        
-        // Android WebView + Mobile Safari uyumluluğu
-        zikirAudio.setAttribute('playsinline', 'true');
-        zikirAudio.setAttribute('webkit-playsinline', 'true');
-        zikirAudio.crossOrigin = 'anonymous';
-
-        zikirAudio.addEventListener('loadstart', zikirOnLoadStart);
-        zikirAudio.addEventListener('loadedmetadata', zikirOnMetadata);
-        zikirAudio.addEventListener('canplay', zikirOnCanPlay);
-        zikirAudio.addEventListener('timeupdate', zikirOnTimeUpdate);
-        zikirAudio.addEventListener('ended', zikirOnEnded);
-        zikirAudio.addEventListener('error', zikirOnError);
-        zikirAudio.addEventListener('waiting', zikirOnWaiting);
-        zikirAudio.addEventListener('playing', zikirOnPlaying);
-        zikirAudio.addEventListener('stalled', zikirOnError);
-
-        zikirAudio.src = ZIKIR_AUDIO_URL;
-    }
-
-    function zikirOnLoadStart() {
-        document.getElementById('zikir-loading-spinner').style.display = 'block';
-        document.getElementById('zikir-buffer-bar').style.display = 'block';
-        document.getElementById('zikir-error-msg').style.display = 'none';
-        document.getElementById('zikir-now-sub').textContent = 'Yükleniyor...';
-    }
-
-    function zikirOnMetadata() {
-        zikirAudioReady = true;
-        document.getElementById('zikir-loading-spinner').style.display = 'none';
-        document.getElementById('zikir-buffer-bar').style.display = 'none';
-        document.getElementById('zikir-dur-time').textContent = formatZikirTime(zikirAudio.duration);
-        document.getElementById('zikir-now-sub').textContent = 'Hazır';
-    }
-
-    function zikirOnCanPlay() {
-        zikirAudioReady = true;
-        document.getElementById('zikir-loading-spinner').style.display = 'none';
-        document.getElementById('zikir-buffer-bar').style.display = 'none';
-        if (zikirAudio.duration && !isNaN(zikirAudio.duration)) {
-            document.getElementById('zikir-dur-time').textContent = formatZikirTime(zikirAudio.duration);
-        }
-    }
-
-    function zikirOnWaiting() {
-        document.getElementById('zikir-buffer-bar').style.display = 'block';
-    }
-
-    function zikirOnPlaying() {
-        document.getElementById('zikir-buffer-bar').style.display = 'none';
-        document.getElementById('zikir-error-msg').style.display = 'none';
-    }
-
-    function zikirOnTimeUpdate() {
-        if (!zikirAudio || zikirProgressDragging) return;
-        const cur = zikirAudio.currentTime;
-        const dur = zikirAudio.duration || 0;
-        const pct = dur > 0 ? (cur / dur) * 100 : 0;
-        document.getElementById('zikir-progress-fill').style.width = pct + '%';
-        document.getElementById('zikir-progress-thumb').style.left = pct + '%';
-        document.getElementById('zikir-cur-time').textContent = formatZikirTime(cur);
-        zikirHighlightSync(cur);
-    }
-
-    function zikirOnEnded() {
-        zikirPlaying = false;
-        document.getElementById('zikir-play-icon').className = 'fa-solid fa-play';
-        document.getElementById('play-zikir-btn').classList.remove('playing');
-        document.querySelector('.zikir-album-art').classList.remove('playing');
-        document.getElementById('zikir-now-sub').textContent = 'Tamamlandı';
-        updateWaveform(false);
-        const card = document.getElementById('zikir-active-card'); if(card) card.classList.remove('is-playing');
-        document.getElementById('zikir-progress-fill').style.width = '0%';
-        document.getElementById('zikir-progress-thumb').style.left = '0%';
-        document.getElementById('zikir-cur-time').textContent = '0:00';
-        document.querySelectorAll('.zikir-item').forEach(el => el.classList.remove('active-zikir'));
-        clearInterval(zikirSyncInterval);
-        if (zikirAudio) { zikirAudio.currentTime = 0; }
-    }
-
-    function zikirOnError() {
-        document.getElementById('zikir-loading-spinner').style.display = 'none';
-        document.getElementById('zikir-buffer-bar').style.display = 'none';
-        document.getElementById('zikir-error-msg').style.display = 'block';
-        document.getElementById('zikir-error-text').textContent = 'Ses yüklenemedi. İnternet bağlantınızı kontrol edin.';
-        document.getElementById('zikir-now-sub').textContent = 'Bağlantı hatası';
-        zikirPlaying = false;
-        document.getElementById('zikir-play-icon').className = 'fa-solid fa-play';
-        document.getElementById('play-zikir-btn').classList.remove('playing');
-        document.querySelector('.zikir-album-art').classList.remove('playing');
-        clearInterval(zikirSyncInterval);
-    }
-
-    function toggleZikirAudio() {
-        if (!zikirAudio) initZikirAudio();
-        if (!zikirAudioReady && zikirAudio.readyState < 2) {
-            document.getElementById('zikir-now-sub').textContent = 'Yükleniyor, lütfen bekleyin...';
-        }
-        if (zikirPlaying) {
-            zikirAudio.pause();
-            zikirPlaying = false;
-            document.getElementById('zikir-play-icon').className = 'fa-solid fa-play';
-            document.getElementById('play-zikir-btn').classList.remove('playing');
-            document.querySelector('.zikir-album-art').classList.remove('playing');
-            document.getElementById('zikir-now-sub').textContent = 'Duraklatıldı';
-            updateWaveform(false);
-                const cp = document.getElementById('zikir-active-card'); if(cp) cp.classList.remove('is-playing');
-            clearInterval(zikirSyncInterval);
-        } else {
-            const playPromise = zikirAudio.play();
-            if (playPromise !== undefined) {
-                playPromise.then(() => {
-                    zikirPlaying = true;
-                    document.getElementById('zikir-play-icon').className = 'fa-solid fa-pause';
-                    document.getElementById('play-zikir-btn').classList.add('playing');
-                    document.querySelector('.zikir-album-art').classList.add('playing');
-                    document.getElementById('zikir-now-sub').textContent = 'Oynatılıyor';
-                    document.getElementById('zikir-error-msg').style.display = 'none';
-                    updateWaveform(true);
-                }).catch(() => {
-                    document.getElementById('zikir-error-msg').style.display = 'block';
-                    document.getElementById('zikir-error-text').textContent = 'Ses başlatılamadı. Sayfayı yenileyin ya da tekrar deneyin.';
-                });
-            }
-        }
-    }
-
-    function zikirSeek(seconds) {
-        if (!zikirAudio) { initZikirAudio(); return; }
-        const newTime = Math.max(0, Math.min((zikirAudio.duration || 0), zikirAudio.currentTime + seconds));
-        zikirAudio.currentTime = newTime;
-    }
-
-    function zikirSeekByClick(event) {
-        if (!zikirAudio) { initZikirAudio(); return; }
-        const wrap = document.getElementById('zikir-progress-wrap');
-        const bg = wrap.querySelector('.zikir-progress-bg');
-        const rect = bg.getBoundingClientRect();
-        const x = event.clientX - rect.left;
-        const pct = Math.max(0, Math.min(1, x / rect.width));
-        if (zikirAudio.duration && !isNaN(zikirAudio.duration)) {
-            zikirAudio.currentTime = pct * zikirAudio.duration;
-        }
-    }
-
-    function zikirHighlightSync(currentTime) {
-        let activeIdx = -1;
-        for (let i = 0; i < zikirData.length; i++) {
-            const nextStart = zikirData[i + 1] ? zikirData[i + 1].start : Infinity;
-            if (currentTime >= zikirData[i].start && currentTime < nextStart) {
-                activeIdx = i;
-                break;
-            }
-        }
-        if (activeIdx >= 0 && activeIdx !== zikirCardIdx) {
-            const dir = activeIdx > zikirCardIdx ? 'next' : 'prev';
-            zikirRenderCard(activeIdx, dir);
-            // Kart oynatılıyor görünümü
-            const card = document.getElementById('zikir-active-card');
-            if (card) card.classList.add('is-playing');
-        }
-        if (activeIdx >= 0) {
-            const z = zikirData[activeIdx];
-            document.getElementById('zikir-now-title').textContent = z.title || '';
-        }
-    }
-
-    function zikirSeekToItem(startSec) {
-        if (!zikirAudio) initZikirAudio();
-        if (!zikirAudio.src) zikirAudio.src = ZIKIR_AUDIO_URL;
-        zikirAudio.currentTime = startSec;
-        if (!zikirPlaying) toggleZikirAudio();
-    }
-
-    function formatZikirTime(sec) {
-        if (!sec || isNaN(sec)) return '0:00';
-        const m = Math.floor(sec / 60);
-        const s = Math.floor(sec % 60);
-        return m + ':' + String(s).padStart(2, '0');
-    }
-
-    /* ── Aktif kart indeksi ── */
-    let zikirCardIdx = 0;
-
-    function initZikirList() {
-        // Nokta pager oluştur
-        const pager = document.getElementById('zikir-pager');
-        pager.innerHTML = zikirData.map((_, i) =>
-            `<div class="zikir-pager-dot${i===0?' active':''}" onclick="zikirGoToCard(${i})"></div>`
-        ).join('');
-
-        // İlk kartı göster
-        zikirRenderCard(0, null);
-
-        // Touch drag & swipe
-        const wrap = document.getElementById('zikir-progress-wrap');
-        wrap.addEventListener('touchstart', (e) => { zikirProgressDragging = true; }, { passive: true });
-        wrap.addEventListener('touchmove', (e) => {
-            if (!zikirProgressDragging || !zikirAudio) return;
-            const bg = wrap.querySelector('.zikir-progress-bg');
-            const rect = bg.getBoundingClientRect();
-            const x = e.touches[0].clientX - rect.left;
-            const pct = Math.max(0, Math.min(1, x / rect.width));
-            document.getElementById('zikir-progress-fill').style.width = (pct * 100) + '%';
-            document.getElementById('zikir-progress-thumb').style.left = (pct * 100) + '%';
-            document.getElementById('zikir-cur-time').textContent = formatZikirTime(pct * (zikirAudio.duration || 0));
-        }, { passive: true });
-        wrap.addEventListener('touchend', (e) => {
-            if (!zikirAudio || !zikirAudio.duration) { zikirProgressDragging = false; return; }
-            const bg = wrap.querySelector('.zikir-progress-bg');
-            const rect = bg.getBoundingClientRect();
-            const x = (e.changedTouches[0] || e.touches[0]).clientX - rect.left;
-            const pct = Math.max(0, Math.min(1, x / rect.width));
-            zikirAudio.currentTime = pct * zikirAudio.duration;
-            zikirProgressDragging = false;
-        }, { passive: true });
-
-        // Kart swipe (büyük kart)
-        let swipeStartX = 0;
-        const card = document.getElementById('zikir-active-card');
-        card.addEventListener('touchstart', e => { swipeStartX = e.touches[0].clientX; }, { passive: true });
-        card.addEventListener('touchend', e => {
-            const dx = e.changedTouches[0].clientX - swipeStartX;
-            if (Math.abs(dx) > 50) { dx < 0 ? zikirNextItem() : zikirPrevItem(); }
-        }, { passive: true });
-
-        // Hint 3 sn sonra gizle
-        setTimeout(() => {
-            const hint = document.getElementById('zikir-swipe-hint');
-            if (hint) { hint.style.opacity = '0'; hint.style.transition = 'opacity 0.8s'; }
-        }, 3000);
-    }
-
-    function zikirRenderCard(idx, direction) {
-        zikirCardIdx = idx;
-        const z = zikirData[idx];
-        if (!z) return;
-
-        const body = document.getElementById('zikir-card-body');
-
-        // Animasyon
-        if (direction) {
-            body.classList.remove('slide-in-right', 'slide-in-left');
-            void body.offsetWidth; // reflow
-            body.classList.add(direction === 'next' ? 'slide-in-right' : 'slide-in-left');
-        }
-
-        document.getElementById('zikir-card-time').textContent = z.time;
-        document.getElementById('zikir-card-cat').textContent = z.category || '';
-        document.getElementById('zikir-card-title').textContent = z.title || '';
-        document.getElementById('zikir-card-text').innerHTML = z.text || '';
-        document.getElementById('zikir-card-index').textContent = (idx + 1) + ' / ' + zikirData.length;
-
-        // Pager güncelle
-        document.querySelectorAll('.zikir-pager-dot').forEach((d, i) => {
-            d.classList.toggle('active', i === idx);
-        });
-
-        // Ok butonları
-        const prev = document.getElementById('zikir-prev-btn');
-        const next = document.getElementById('zikir-next-btn');
-        if (prev) prev.disabled = idx === 0;
-        if (next) next.disabled = idx === zikirData.length - 1;
-
-        // Başlığı da güncelle
-        document.getElementById('zikir-now-title').textContent = z.title || 'Sabah ve Akşam Zikirleri';
-    }
-
-    function zikirGoToCard(idx) {
-        const dir = idx > zikirCardIdx ? 'next' : 'prev';
-        zikirRenderCard(idx, dir);
-        // Sese seekle
-        zikirSeekToItem(zikirData[idx].start);
-    }
-
-    function zikirNextItem() {
-        if (zikirCardIdx < zikirData.length - 1) {
-            zikirRenderCard(zikirCardIdx + 1, 'next');
-            zikirSeekToItem(zikirData[zikirCardIdx].start);
-        }
-    }
-
-    function zikirPrevItem() {
-        if (zikirCardIdx > 0) {
-            zikirRenderCard(zikirCardIdx - 1, 'prev');
-            zikirSeekToItem(zikirData[zikirCardIdx].start);
-        }
-    }
-
     /* ============================================================
        TEMA SİSTEMİ JS
     ============================================================ */
@@ -4766,8 +4293,6 @@ body { padding-bottom: calc(118px + env(safe-area-inset-bottom, 0px)); }
         updateCumaCard();
         fetchVakitler();
         renderSettings();
-        initZikirList();
-        initParticles();
         initWakeLock();
         updateTasbihRing();
         renderWeeklyStats();
@@ -4993,12 +4518,6 @@ body { padding-bottom: calc(118px + env(safe-area-inset-bottom, 0px)); }
     /* ============================================================
        ZİKİR WAVEFORM SYNC
     ============================================================ */
-    function updateWaveform(playing) {
-        const wf = document.getElementById('zikir-waveform');
-        if(!wf) return;
-        if(playing) wf.classList.add('playing');
-        else wf.classList.remove('playing');
-    }
 
     function toggleLanguage() {
         const toggle = document.getElementById('lang-toggle');
@@ -5291,7 +4810,7 @@ async function fetchVakitler(force) {
             const h = Math.floor(diff / 3600000), m = Math.floor((diff % 3600000) / 60000), s = Math.floor((diff % 60000) / 1000);
             if (leftEl) leftEl.innerText = pad(h) + ':' + pad(m) + ':' + pad(s);
 
-            if (labelEl) labelEl.innerText = vNames[next.key].toLocaleUpperCase('tr');
+            if (labelEl) labelEl.innerText = vNames[next.key];
 
             if (ntEl) ntEl.textContent = hm(timings[next.key]);
 
@@ -5653,7 +5172,7 @@ async function fetchVakitler(force) {
     function updateCityHeader() {
         const parts = cityDisplayParts(currentCity);
         const title = document.getElementById('city-title');
-        if (title) title.textContent = trUpper(parts.main);
+        if (title) title.textContent = parts.main;
         const sub = document.getElementById('city-sub');
         if (sub) {
             if (parts.sub) {
@@ -8660,6 +8179,10 @@ html.a11y-contrast .glass-card, html.a11y-contrast .setting-row { border-color: 
     window.addEventListener('load', init);
 })();
 </script>
+<link rel="stylesheet" href="remake.css">
+<link rel="stylesheet" href="web.css">
+<script src="zikir.js"></script>
+<script src="remake.js"></script>
 <script src="vendor/adhan.min.js"></script>
 <script src="web.js"></script>
 </body>
