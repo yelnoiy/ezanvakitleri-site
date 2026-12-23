@@ -9,7 +9,7 @@
   /* iPhone'da APK yerine web uygulamasını öne çıkar */
   if (/iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) {
     root.classList.add('ios');
-    $('get').href = 'app/?ekle'; $('get').removeAttribute('download'); $('get').textContent = "iPhone'a ekle";
+    $('get').href = 'app/'; $('get').removeAttribute('download'); $('get').textContent = 'Uygulamayı aç';
   }
 
   /* ---------- Cam: kenarda ışığı kıran mercek (Chromium), diğerlerinde buzlu cam ---------- */

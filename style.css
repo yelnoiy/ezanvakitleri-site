@@ -92,12 +92,12 @@ blockquote footer { margin-top: .5rem; font-size: 1.15rem; }
 .note { padding: 1rem 1.5rem; max-width: 36rem; }
 
 .big { font-size: 1.5rem; padding: 1.05rem 2.4rem; background: linear-gradient(160deg, rgb(255 255 255 / .55), rgb(255 255 255 / .06) 50%), rgb(255 190 105 / .92); color: #10264a; }
-.choose { display: flex; flex-wrap: wrap; justify-content: center; gap: .8rem; }
-.alt { background: linear-gradient(160deg, rgb(255 255 255 / .5), rgb(255 255 255 / .08) 50%), rgb(255 255 255 / .3); color: #fff; text-shadow: 0 1px 8px rgb(10 30 70 / .7); }
-.ios .steps, .ios .old { display: none !important; }
-.ios .alt { order: -1; }
-.steps { list-style-position: inside; padding: 1rem 1.5rem; }
-.steps li { padding: .2rem 0; }
+.kurlar { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; width: min(100%, 60rem); }
+.kart { padding: 1.4rem 1.6rem; border-radius: 30px; display: flex; flex-direction: column; align-items: center; gap: .8rem; text-align: center; }
+.kart h3 { font: 700 1.6rem/1 var(--display); }
+.kart .big { font-size: 1.25rem; padding: .85rem 1.6rem; }
+.kart p { text-wrap: pretty; }
+.ios .android, .ios .old { display: none !important; } .ios .kurlar { grid-template-columns: 1fr; max-width: 30rem; }
 .old { padding: .8rem 1.5rem; border-radius: 24px; }
 .old summary { cursor: pointer; font-weight: 700; }
 .old p { margin-top: .5rem; }
@@ -130,7 +130,6 @@ blockquote footer { margin-top: .5rem; font-size: 1.15rem; }
 .js .ar span { opacity: 0; transform: translateY(.35em); filter: blur(10px); }
 .js .on .ar span { opacity: 1; transform: none; filter: none; transition: 1s var(--glide) calc(.35s + var(--i) * .24s); transition-property: opacity, transform, filter; }
 .js #kuran blockquote { scale: 1; }
-.steps { text-align: left; }
 .old { max-width: 34rem; }
 
 .dock { display: none; }
@@ -156,22 +155,20 @@ blockquote footer { margin-top: .5rem; font-size: 1.15rem; }
   .deck-nav { position: relative; width: 100%; }
   .deck-nav .round { position: absolute; bottom: calc(100% + 22vh); z-index: 1; }
   #prev { left: 0; } #next { right: 0; }
+  .kurlar { grid-template-columns: 1fr; gap: .7rem; } .kart { padding: 1rem 1.1rem; gap: .6rem; } .kart h3 { font-size: 1.35rem; } .kart .big { font-size: 1.15rem; padding: .7rem 1.4rem; }
   .js .caption { flex: 1; padding: .7rem 1rem; }
 }
 @media (max-height: 700px) {
   body { font-size: 1.0625rem; line-height: 1.35; }
   .fine { margin-top: .3rem; font-size: .9rem; }
   .slot { min-height: 64px; }
-  .steps, .note { padding: .6rem 1.1rem; }
+  .note { padding: .6rem 1.1rem; }
   h1 { font-size: clamp(1.8rem, 5vw, 3.6rem); }
   .js .hero { gap: .4rem 2rem; }
   .big { font-size: 1.25rem; padding: .8rem 2rem; }
 }
 @media (max-height: 700px) and (max-width: 760px) {
-  .choose { gap: .5rem; }
-  .choose .big { font-size: 1.1rem; padding: .6rem 1.4rem; }
-  .steps { font-size: .93rem; }
-  #indir .meta { font-size: .92rem; }
+  .kart { padding: .7rem 1rem; gap: .5rem; font-size: .98rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before { animation: none !important; transition-duration: .01s !important; transition-delay: 0s !important; }
