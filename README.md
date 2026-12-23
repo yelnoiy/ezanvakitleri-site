@@ -3,8 +3,9 @@
 Namaz vakitleri uygulamasının sitesi. Statik: sunucu ya da derleme yok.
 
 - `index.html`: sayfa
-- `style.css`, `script.js`: tek ekranlık tanıtım; ortadaki telefonda `app/` canlı çalışır, seçilen renk teması bütün sayfayı boyar
-- `shots/`: eski ekran görüntüleri, sayfa artık kullanmıyor
+- `style.css`, `script.js`: cam tasarım, canlı gökyüzü, bölümler arası gezinme ve ekran destesi
+- `vendor/adhan.min.js`: vakit hesabı (adhan-js 4.4.6, MIT)
+- `shots/`: uygulama ekran görüntüleri
 - `ezanvakitleri-v6.3.apk`: sitedeki indirme düğmelerinin verdiği uygulama dosyası
 
 - `app/`: uygulamanın web sürümü (iPhone'da ana ekrana eklenir). APK'nın `assets` klasöründen alındı; üstüne gelenler: `remake.css` ve `remake.js` (yeni görünüm), `zikir.js` ve `zikir.m4a` (zikir okuyucusu, metinler ve saniyeler), `web.css`, `web.js`, `sw.js`, `manifest.json` (tarayıcı ve ana ekran), `vendor/adhan.min.js` (vakit hesabı, adhan-js 4.4.6, MIT). Bir dosya değişince `app/sw.js` içindeki `SURUM` artırılmalı, yoksa telefonlar eskisini gösterir.
