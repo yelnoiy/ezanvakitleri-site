@@ -6,6 +6,12 @@
   var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var clamp = function (v, a, b) { return Math.max(a, Math.min(b, v)); };
 
+  /* iPhone'da APK yerine web uygulamasını öne çıkar */
+  if (/iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) {
+    root.classList.add('ios');
+    $('get').href = 'app/?ekle'; $('get').removeAttribute('download'); $('get').textContent = "iPhone'a ekle";
+  }
+
   /* ---------- Cam: kenarda ışığı kıran mercek (Chromium), diğerlerinde buzlu cam ---------- */
   var chromium = !!(navigator.userAgentData && navigator.userAgentData.brands.some(function (b) { return b.brand === 'Chromium'; }));
   function refract(el, i) {

@@ -41,7 +41,7 @@
     <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M22 8.5a9 9 0 1 0 0 15 10.5 10.5 0 1 1 0-15Z" fill="currentColor"/></svg>
     Ezan Vakitleri
   </a>
-  <a class="glass pill get" href="ezanvakitleri-v6.3.apk" download>APK indir</a>
+  <a class="glass pill get" id="get" href="ezanvakitleri-v6.3.apk" download>APK indir</a>
 </header>
 
 <main id="stage">
@@ -115,10 +115,13 @@
 
   <section class="panel" id="indir" aria-label="İndir">
     <h2>Telefonuna kur</h2>
-    <a class="glass pill big" href="ezanvakitleri-v6.3.apk" download data-lens>APK'yı indir</a>
-    <p class="meta">Sürüm 6.3, 4,6 MB. Android 6.0 ve üstü. Ücretsiz, reklamsız.</p>
-    <ol class="glass steps">
-      <li><strong>Dosyayı indir.</strong> İndirilenler klasörüne gelir.</li>
+    <div class="choose">
+      <a class="glass pill big" href="ezanvakitleri-v6.3.apk" download data-lens>Android: APK'yı indir</a>
+      <a class="glass pill big alt" href="app/?ekle" data-lens>iPhone: ana ekrana ekle</a>
+    </div>
+    <p class="meta">Android 6.0 ve üstü, sürüm 6.3, 4,6 MB. iPhone'da indirme yok, <a href="app/">tarayıcıda açılır</a>.</p>
+    <ol class="glass steps" aria-label="Android kurulumu">
+      <li><strong>Android'de dosyayı indir.</strong> İndirilenler klasörüne gelir.</li>
       <li><strong>Aç ve izin ver.</strong> Android bir kez kurulum izni ister.</li>
       <li><strong>Konumu ve bildirimleri aç.</strong> Hatırlatmalar başlar.</li>
     </ol>

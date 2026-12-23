@@ -8,6 +8,8 @@ Namaz vakitleri uygulamasının sitesi. Statik: sunucu ya da derleme yok.
 - `shots/`: uygulama ekran görüntüleri
 - `ezanvakitleri-v6.3.apk`: sitedeki indirme düğmelerinin verdiği uygulama dosyası
 
+- `app/`: uygulamanın web sürümü (iPhone'da ana ekrana eklenir). APK'nın `assets` klasöründen alındı; web'e özel kısım `web.css`, `web.js`, `sw.js` ve `manifest.json`. Bir dosya değişince `app/sw.js` içindeki `SURUM` artırılmalı, yoksa telefonlar eskisini gösterir.
+
 ## GitHub Pages
 
 Ayarlar → Pages → Source: `Deploy from a branch` → Branch: `main`, klasör `/ (root)`.
