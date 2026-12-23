@@ -1,12 +1,12 @@
 # Ezan Vakitleri — tanıtım sitesi
 
-Namaz vakitleri uygulamasının sitesi. Statik: sunucu, derleme ya da bağımlılık yok.
+Namaz vakitleri uygulamasının sitesi. Statik: sunucu ya da derleme yok.
 
-- `index.html` — sayfa
-- `style.css`, `script.js` — tasarım ve etkileşim (kütüphane kullanılmıyor)
-- `surahs.json`, `surah-1.json` … `surah-114.json` — Tevhid meali verisi (114 sûre, 6.236 ayet, 396 dipnot)
-- `shots/` — uygulama ekran görüntüleri
-- `ezanvakitleri-v6.3.apk` — sitedeki indirme düğmelerinin verdiği uygulama dosyası
+- `index.html`: sayfa
+- `style.css`, `script.js`: tasarım, canlı vakitler ve ekran seçici
+- `vendor/adhan.min.js`: vakit hesabı (adhan-js 4.4.6, MIT)
+- `shots/`: uygulama ekran görüntüleri
+- `ezanvakitleri-v6.3.apk`: sitedeki indirme düğmelerinin verdiği uygulama dosyası
 
 ## GitHub Pages
 
