@@ -2,16 +2,17 @@
 (function () {
   'use strict';
   var $ = function (id) { return document.getElementById(id); };
+  var apk = !!window.AuraNative; /* Android uygulamasının içinde miyiz */
   var ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   var inApp = /FBAN|FBAV|Instagram|Line\/|Twitter|Snapchat|TikTok/i.test(navigator.userAgent);
   var standalone = navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
   var say = function (m, i) { if (typeof toast === 'function') toast(m, i); };
 
   /* ---------- İnternetsiz açılış ---------- */
-  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
+  if (!apk && 'serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
 
   /* iPhone'da "new Notification" yok; bildirimi service worker gösterir */
-  if ('Notification' in window && 'serviceWorker' in navigator) {
+  if (!apk && 'Notification' in window && 'serviceWorker' in navigator) {
     var Real = window.Notification;
     var Shim = function (title, opt) { navigator.serviceWorker.ready.then(function (r) { return r.showNotification(title, opt); }).catch(function () {}); };
     Shim.requestPermission = function () { return Real.requestPermission(); };
@@ -32,7 +33,7 @@
       chimeAudioCtx.resume();
     } catch (e) {}
   }
-  document.addEventListener('click', unlock, true);
+  if (!apk) document.addEventListener('click', unlock, true);
 
   /* ---------- İnternetsiz vakit hesabı ----------
      APK'daki yedek hesap Diyanet'in temkin paylarını katmıyor, akşamı 7-8 dakika erken gösteriyordu. */
@@ -51,7 +52,7 @@
   var row = function (el) { return el && el.closest('.setting-row'); };
   var hide = function (el) { if (el) el.style.display = 'none'; };
   var note = function (id, text) { var r = row($(id)), n = r && r.querySelector('div > div + div'); if (n) n.textContent = text; };
-  if (window.AuraNative) return; /* APK'da her şey çalışır */
+  if (apk) return; /* APK'da her şey çalışır */
   hide(row($('fajr-toggle')));
   hide(row(document.querySelector('.fajr-seg')));
   hide($('diag-card'));
@@ -61,7 +62,7 @@
   note('tts-toggle', 'Uygulama açıkken vakti sesli bildir ("Öğle vakti girdi")');
   var seg = row(document.querySelector('.remind-seg'));
   if (seg && seg.children[1]) seg.children[1].textContent = 'Uygulama açıkken kaç dakika önce hatırlatılsın?';
-  function version() { var v = document.querySelector('.version-pill'); if (v) v.innerHTML = '<i class="fa-solid fa-star"></i> ezanvakitleri v6.3 · Web'; }
+  function version() { var v = document.querySelector('.version-pill'); if (v) v.innerHTML = '<i class="fa-solid fa-star"></i> ezanvakitleri v6.4 · Web'; }
   version(); setTimeout(version, 1500);
 
   var toggle = window.toggleNotifications;
@@ -78,7 +79,7 @@
         var data = {};
         BACKUP_KEYS.forEach(function (k) { var v = localStorage.getItem(k); if (v !== null) data[k] = v; });
         var now = new Date().toISOString();
-        var file = new File([JSON.stringify({ app: 'ezanvakitleri', version: '6.3', exportedAt: now, data: data }, null, 2)], 'ezanvakitleri-yedek-' + now.slice(0, 10) + '.json', { type: 'application/json' });
+        var file = new File([JSON.stringify({ app: 'ezanvakitleri', version: '6.4', exportedAt: now, data: data }, null, 2)], 'ezanvakitleri-yedek-' + now.slice(0, 10) + '.json', { type: 'application/json' });
         if (navigator.canShare({ files: [file] })) { navigator.share({ files: [file] }).catch(function () {}); return; }
       }
     } catch (e) {}

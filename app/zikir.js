@@ -130,9 +130,16 @@
   au.addEventListener('waiting', function () { $('zk-oynat').classList.add('bekle'); });
   ['playing', 'pause', 'error'].forEach(function (e) { au.addEventListener(e, function () { $('zk-oynat').classList.remove('bekle'); }); });
   function fail() { au.removeAttribute('src'); au.load(); if (typeof toast === 'function') toast('Ses açılamadı. İnternetini kontrol edip tekrar dene.', 'fa-triangle-exclamation'); }
+  /* APK dosyaları parça parça veremediği için orada kayıt önce belleğe alınır, yoksa sarma çalışmaz */
+  var blob = null;
   function play() {
+    if (window.AuraNative && !blob) {
+      $('zk-oynat').classList.add('bekle');
+      return fetch('zikir.m4a').then(function (r) { if (!r.ok) throw r; return r.blob(); }).then(function (b) { blob = URL.createObjectURL(b); play(); })
+        .catch(function () { $('zk-oynat').classList.remove('bekle'); fail(); });
+    }
     try { if (quranAudio && !quranAudio.paused) stopAudio(); } catch (e) {}
-    if (!au.getAttribute('src')) { want = now() >= Z[at].a && now() < Z[at].son ? now() : Z[at].a; au.src = 'zikir.m4a'; }
+    if (!au.getAttribute('src')) { want = now() >= Z[at].a && now() < Z[at].son ? now() : Z[at].a; au.src = blob || 'zikir.m4a'; }
     au.playbackRate = hiz; media();
     var p = au.play(); if (p && p.catch) p.catch(function (e) { if (e.name !== 'AbortError') fail(); });
   }
@@ -179,6 +186,9 @@
     veil.classList.toggle('acik', on); veil.inert = !on;
     if (on) { veil.firstChild.focus({ preventScroll: true }); var c = veil.querySelector('[aria-current]'); if (c) c.scrollIntoView({ block: 'center' }); }
   }
+  /* Android geri tuşu önce listeyi kapatsın */
+  var geri = window.auraHandleBack;
+  window.auraHandleBack = function () { if (veil.classList.contains('acik')) { sheet(false); return true; } return geri ? geri() : false; };
   $('zk-ac').onclick = function () { sheet(true); }; $('zk-kapat').onclick = function () { sheet(false); };
   veil.addEventListener('click', function (e) { var b = e.target.closest('[data-i]'); if (b) { go(+b.dataset.i, true); sheet(false); } else if (e.target === veil) sheet(false); });
   addEventListener('keydown', function (e) { if (e.key === 'Escape' && veil.classList.contains('acik')) sheet(false); });
