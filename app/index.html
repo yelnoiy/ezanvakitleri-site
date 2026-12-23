@@ -3485,7 +3485,7 @@ body { padding-bottom: calc(118px + env(safe-area-inset-bottom, 0px)); }
         <div class="glass-card" id="about-card" style="margin-top: 18px;">
             <div class="section-label"><i class="fa-solid fa-circle-info"></i> Hakkında</div>
             <div class="about-card">
-                <div class="version-pill"><i class="fa-solid fa-star"></i> ezanvakitleri v6.4</div>
+                <div class="version-pill"><i class="fa-solid fa-star"></i> ezanvakitleri v6.4.1</div>
                 <div><b>Namaz vakitleri, Kur'an, zikir ve kıble</b> tek uygulamada. Vakitler bulunduğun şehrin saat dilimine göre hesaplanır; internet yokken son kayıt ve yaklaşık yerel hesap devreye girer.</div>
                 <div style="margin-top: 10px;">
                     <span class="source-pill"><i class="fa-solid fa-database"></i> AlAdhan</span>
@@ -7517,7 +7517,7 @@ window.addEventListener('aura:resume', function () {
     }, true);
 
     /* ---------- 6) Sürüm etiketi ---------- */
-    var APP_VERSION = '6.4';
+    var APP_VERSION = '6.4.1';
     function syncVersionLabel() {
         var pillEl = document.querySelector('.version-pill');
         if (!pillEl) return;
@@ -8137,7 +8137,7 @@ html.a11y-contrast .glass-card, html.a11y-contrast .setting-row { border-color: 
         html += line('Ezan ses dosyası', lastAudioOk === null ? 'denetleniyor…' : (lastAudioOk === true ? 'okunabilir' : 'erişilemedi'), lastAudioOk);
         html += line('Ezan okuyucu', ls('adhanReciter', 'local') === 'local' ? 'gömülü (çevrimdışı)' : ls('adhanReciter'), null);
         html += line('Çevrimdışı ses', Object.keys(window.__offlineBlobs || {}).length + ' dosya', null);
-        html += line('Sürüm', '6.4', null);
+        html += line('Sürüm', '6.4.1', null);
         box.innerHTML = html;
         if (lastAudioOk === null) probeAudio(function (ok) { lastAudioOk = ok; window.refreshDiag(); });
     };
