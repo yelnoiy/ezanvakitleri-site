@@ -3336,7 +3336,7 @@ body { padding-bottom: calc(118px + env(safe-area-inset-bottom, 0px)); }
             <div class="setting-row">
                 <div>
                     <div style="font-weight: 700; font-size: 1.15rem;">Ezan Sesi</div>
-                    <div style="font-size: 0.85rem; color: var(--text-muted); margin-top:4px;">Vakit girince ezan okunsun (internet gerekir)</div>
+                    <div style="font-size: 0.85rem; color: var(--text-muted); margin-top:4px;">Vakit girince ezan okunsun (uygulama kapalıyken de)</div>
                 </div>
                 <div class="toggle-switch" id="adhan-toggle" onclick="toggleAdhan()"></div>
             </div>
@@ -3371,7 +3371,8 @@ body { padding-bottom: calc(118px + env(safe-area-inset-bottom, 0px)); }
             <div class="setting-row">
                 <div>
                     <div style="font-weight: 700; font-size: 1.15rem;">Sabah Namazı Alarmı</div>
-                    <div style="font-size: 0.85rem; color: var(--text-muted); margin-top:4px;">İmsak için otomatik ayrı alarm kurulsun (günlük yenilenir)</div>
+                    <div style="font-size: 0.85rem; color: var(--text-muted); margin-top:4px;">İmsak için her gün ayrı alarm kurulsun</div>
+                    <div id="fajr-when" aria-live="polite" style="font-size: 0.95rem; font-weight: 700; color: var(--gold-lt); margin-top:6px;" hidden></div>
                 </div>
                 <div class="toggle-switch" id="fajr-toggle" onclick="toggleFajrAlarm()"></div>
             </div>
@@ -3485,7 +3486,7 @@ body { padding-bottom: calc(118px + env(safe-area-inset-bottom, 0px)); }
         <div class="glass-card" id="about-card" style="margin-top: 18px;">
             <div class="section-label"><i class="fa-solid fa-circle-info"></i> Hakkında</div>
             <div class="about-card">
-                <div class="version-pill"><i class="fa-solid fa-star"></i> ezanvakitleri v6.4.1</div>
+                <div class="version-pill"><i class="fa-solid fa-star"></i> ezanvakitleri v6.4.2</div>
                 <div><b>Namaz vakitleri, Kur'an, zikir ve kıble</b> tek uygulamada. Vakitler bulunduğun şehrin saat dilimine göre hesaplanır; internet yokken son kayıt ve yaklaşık yerel hesap devreye girer.</div>
                 <div style="margin-top: 10px;">
                     <span class="source-pill"><i class="fa-solid fa-database"></i> AlAdhan</span>
@@ -3881,6 +3882,12 @@ body { padding-bottom: calc(118px + env(safe-area-inset-bottom, 0px)); }
                     : (city + (time ? ' · ' + time : '') + ' · ' + name + ' vaktine ' + remindMin + ' dakika kaldı.')
             };
         }
+        if (key === 'Sunrise') {
+            return {
+                title: (en ? 'Sunrise' : 'Güneş doğuyor') + (time ? ' · ' + time : ''),
+                body: city + (time ? ' · ' + time : '') + (en ? ' · Fajr time has ended.' : ' · Sabah namazının vakti çıktı.')
+            };
+        }
         return {
             title: en ? (name + ' Time' + (time ? ' · ' + time : '')) : (name + ' Vakti' + (time ? ' · ' + time : '')),
             body: en
@@ -3892,12 +3899,37 @@ body { padding-bottom: calc(118px + env(safe-area-inset-bottom, 0px)); }
     /* Bildirimleri native tarafta (AlarmManager) planla */
     /* Ezan flag'i anahtara gömülür: native taraf "adhan_" ile başlayan alarmlarda ezanı okur. */
     function adhanKeyFor(k) {
-        try { return (localStorage.getItem('adhanEnabled') === 'true' ? 'adhan_' : '') + k; } catch (e) { return k; }
+        try { return (k !== 'Sunrise' && localStorage.getItem('adhanEnabled') === 'true' ? 'adhan_' : '') + k; /* güneş doğarken ezan okunmaz */ } catch (e) { return k; }
+    }
+    /* Bildirim, ezan ve sabah alarmı birbirinden bağımsız açılır; biri açıksa plan kurulur. */
+    function fajrAlarmOn() { try { return localStorage.getItem('fajrAlarm') === '1'; } catch (e) { return false; } }
+    function alarmsWanted() { return notifEnabled || localStorage.getItem('adhanEnabled') === 'true' || fajrAlarmOn(); }
+    /* Listeyi tek yerden telefona ver: sabah alarmını ekle, kapalı olanları çıkar, sınırı aşma. */
+    const MAX_ALARMS = 300; /* Android uygulama başına en çok 500 alarma izin verir */
+    function commitAlarms(items) {
+        if (window.__augmentAlarms) { try { window.__augmentAlarms(items); } catch (e) {} }
+        const adhanOn = localStorage.getItem('adhanEnabled') === 'true';
+        if (window.__testAlarm && window.__testAlarm.ts > Date.now() + 2000) items.push(window.__testAlarm);
+        const list = items.filter(function (it) {
+            if (it.key === 'adhan_fajr_wake' || it === window.__testAlarm) return true;
+            if (it.key.indexOf('r_') === 0) return notifEnabled;
+            return notifEnabled || (adhanOn && it.key.indexOf('adhan_') === 0);
+        }).sort(function (a, b) { return a.ts - b.ts; }).slice(0, MAX_ALARMS);
+        AuraNative.scheduleAlarms(JSON.stringify(list));
+        if (window.__afterAlarmsScheduled) { try { window.__afterAlarmsScheduled(list); } catch (e) {} }
+    }
+    /* Bildirim izni yoksa iste (izin varsa sessiz kalır) */
+    function ensureNotifPermission() {
+        try {
+            if (!hasNativeBridge() || typeof AuraNative.canNotify !== 'function' || AuraNative.canNotify()) return;
+            AuraNative.requestNotificationPermission();
+        } catch (e) {}
     }
     function scheduleNativeAlarms(timings) {
         if (!hasNativeBridge() || typeof AuraNative.scheduleAlarms !== 'function') return;
         try {
-            if (!notifEnabled) { if (typeof AuraNative.cancelAlarms === 'function') AuraNative.cancelAlarms(); return; }
+            if (!alarmsWanted()) { if (typeof AuraNative.cancelAlarms === 'function') AuraNative.cancelAlarms(); return; }
+            if (!timings) return;
             const base = nowParts(activeTz);
             const keys = Object.keys(vNames);
             const items = [];
@@ -3912,7 +3944,7 @@ body { padding-bottom: calc(118px + env(safe-area-inset-bottom, 0px)); }
                     if (ts > Date.now() + 5000) {
                         const copy = notificationCopy(k, timeStr, false);
                         items.push({
-                            ts: ts, key: adhanKeyFor(k),
+                            ts: ts, key: adhanKeyFor(k), vakit: k,
                             title: copy.title,
                             body: copy.body
                         });
@@ -3922,22 +3954,21 @@ body { padding-bottom: calc(118px + env(safe-area-inset-bottom, 0px)); }
             if (remindMin > 0) {
                 const reminders = items.filter(function (it) { return it.ts - remindMin * 60000 > Date.now() + 5000; }).slice(0, 20);
                 reminders.forEach(function (it) {
-                    const copy = notificationCopy(it.key, hm(timings[it.key] || ''), true);
+                    const copy = notificationCopy(it.vakit, hm(timings[it.vakit] || ''), true);
                     items.push({
-                        ts: it.ts - remindMin * 60000, key: 'r_' + it.key,
+                        ts: it.ts - remindMin * 60000, key: 'r_' + it.vakit,
                         title: copy.title,
                         body: copy.body
                     });
                 });
             }
-            if (window.__augmentAlarms) { try { window.__augmentAlarms(items); } catch (e) {} }
-            AuraNative.scheduleAlarms(JSON.stringify(items));
-            if (window.__afterAlarmsScheduled) { try { window.__afterAlarmsScheduled(items); } catch (e) {} }
+            commitAlarms(items);
         } catch (e) { /* native yok / hata */ }
     }
 
     /* ---- 4.0: Aylık takvimden uzun süreli native alarm planı ---- */
     let lastMonthSchedule = 0;
+    let monthRun = 0;
     window.__rescheduleAlarms = function () {
         try { lastMonthSchedule = 0; scheduleNativeAlarms(lastTimings || {}); scheduleMonthAlarms(); } catch (e) {}
     };
@@ -3972,8 +4003,9 @@ body { padding-bottom: calc(118px + env(safe-area-inset-bottom, 0px)); }
 
     async function scheduleMonthAlarms() {
         if (!hasNativeBridge() || typeof AuraNative.scheduleAlarms !== 'function') return;
-        if (!notifEnabled) return;
-        if (Date.now() - lastMonthSchedule < 6 * 3600000) return;
+        if (!alarmsWanted()) return;
+        /* scheduleNativeAlarms az önce iki günlük planı yazdı; aylık plan her seferinde yeniden kurulmalı. */
+        const run = ++monthRun;
         try {
             const coords = (activeCoords && typeof activeCoords.lat === 'number')
                 ? activeCoords : await resolveCoords(false);
@@ -4012,7 +4044,7 @@ body { padding-bottom: calc(118px + env(safe-area-inset-bottom, 0px)); }
                         seen[baseKey] = 1;
                         const copy = notificationCopy(k, timeStr, false);
                         items.push({
-                            ts: ts, key: adhanKeyFor(k),
+                            ts: ts, key: adhanKeyFor(k), vakit: k,
                             title: copy.title,
                             body: copy.body
                         });
@@ -4031,11 +4063,9 @@ body { padding-bottom: calc(118px + env(safe-area-inset-bottom, 0px)); }
                 }
             }
 
-            if (!items.length) return;
-            items.sort(function (a, b) { return a.ts - b.ts; });
+            if (!items.length || run !== monthRun || !alarmsWanted()) return;
             lastMonthSchedule = Date.now();
-            AuraNative.scheduleAlarms(JSON.stringify(items.slice(0, 500)));
-            if (window.__afterAlarmsScheduled) { try { window.__afterAlarmsScheduled(items); } catch (e) {} }
+            commitAlarms(items);
         } catch (e) { /* planlama başarısız olsa da uygulama çalışır */ }
     }
 
@@ -4854,7 +4884,7 @@ async function fetchVakitler(force) {
                     lastNotifiedVakit = k;
                     showPrayerBanner(k, hm(timings[k]));
                     sendPrayerNotification(k, hm(timings[k]));
-                    if (adhanEnabled) playAdhan();
+                    if (adhanEnabled && k !== 'Sunrise') playAdhan();
                     if (ttsEnabled) speakVakit(vNames[k]);
                 }
             });
@@ -6697,6 +6727,7 @@ function toggleAdhan() {
     /* Native alarmların anahtarı ezan ayarını taşıdığı için planı yenile */
     try { lastMonthSchedule = 0; scheduleNativeAlarms((typeof lastTimings !== 'undefined' && lastTimings) || {}); scheduleMonthAlarms(); } catch (e) {}
     if (adhanEnabled) {
+        ensureNotifPermission();
         toast('Ezan sesi açıldı — örnek çalınıyor', 'fa-volume-high');
         playAdhan();
         setTimeout(function () { if (adhanAudio) { adhanAudio.pause(); adhanAudio.currentTime = 0; } if (typeof hideAdhanBar === 'function') hideAdhanBar(); }, 6000);
@@ -7517,7 +7548,7 @@ window.addEventListener('aura:resume', function () {
     }, true);
 
     /* ---------- 6) Sürüm etiketi ---------- */
-    var APP_VERSION = '6.4.1';
+    var APP_VERSION = '6.4.2';
     function syncVersionLabel() {
         var pillEl = document.querySelector('.version-pill');
         if (!pillEl) return;
@@ -7997,23 +8028,33 @@ html.a11y-contrast .glass-card, html.a11y-contrast .setting-row { border-color: 
     window.__afterAlarmsScheduled = function (items) {
         setLs('lastAlarmCount', String(items.length));
         setLs('lastAlarmAt', String(Date.now()));
+        applyFajr();
     };
     window.__augmentAlarms = function (items) {
         if (ls('fajrAlarm', '0') !== '1') return;
-        var off = parseInt(ls('fajrOffset', '0'), 10) || 0;
-        var fajr = null;
-        for (var i = 0; i < items.length; i++) {
-            var k = String(items[i].key || '').toLowerCase();
-            if (k.indexOf('fajr') >= 0 || k.indexOf('imsak') >= 0) {
-                if (!fajr || items[i].ts < fajr.ts) fajr = items[i];
-            }
-        }
-        if (!fajr) return;
-        var ts = fajr.ts - off * 60000;
-        if (ts <= Date.now() + 5000) return;
-        items.push({ ts: ts, key: 'adhan_fajr_wake', title: 'Sabah namazı', body: off > 0 ? (off + ' dk sonra imsak') : 'İmsak vakti girdi' });
+        var off = parseInt(ls('fajrOffset', '0'), 10) || 0, next = 0;
+        items.filter(function (it) { return it.vakit === 'Fajr' && it.key.indexOf('r_') !== 0; }).forEach(function (it) {
+            var ts = it.ts - off * 60000;
+            if (ts <= Date.now() + 5000) return;
+            if (!next || ts < next) next = ts;
+            /* Tam vakitte: imsak bildirimi alarmın kendisi olur, aynı anda iki kez çalmasın */
+            if (!off) it.key = 'adhan_fajr_wake';
+            else items.push({ ts: ts, key: 'adhan_fajr_wake', title: 'Sabah namazı alarmı', body: off + ' dk sonra imsak' });
+        });
+        setLs('fajrNext', String(next));
     };
+    /* "yarın 06:49" gibi; alarm yoksa boş */
+    function fajrWhen() {
+        var ts = parseInt(ls('fajrNext', '0'), 10) || 0;
+        if (ls('fajrAlarm', '0') !== '1' || ts <= Date.now()) return '';
+        var d = new Date(ts), n = new Date();
+        var days = Math.round((new Date(d.getFullYear(), d.getMonth(), d.getDate()) - new Date(n.getFullYear(), n.getMonth(), n.getDate())) / 86400000);
+        var day = days === 0 ? 'bugün' : days === 1 ? 'yarın' : d.toLocaleDateString('tr-TR', { weekday: 'long' });
+        return day + ' ' + ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2);
+    }
     function applyFajr() {
+        var w = $('fajr-when'), when = fajrWhen();
+        if (w) { w.hidden = ls('fajrAlarm', '0') !== '1'; w.textContent = when ? 'Alarm kurulu: ' + when : 'Alarm henüz kurulamadı. Vakitler yüklenince kurulur.'; }
         var el = $('fajr-toggle'); if (el) el.classList.toggle('active', ls('fajrAlarm', '0') === '1');
         var off = ls('fajrOffset', '0');
         document.querySelectorAll('.fajr-seg').forEach(function (b) { b.classList.toggle('active', String(b.dataset.v) === String(off)); });
@@ -8021,16 +8062,18 @@ html.a11y-contrast .glass-card, html.a11y-contrast .setting-row { border-color: 
     window.toggleFajrAlarm = function () {
         var on = ls('fajrAlarm', '0') !== '1';
         setLs('fajrAlarm', on ? '1' : '0');
+        setLs('fajrNext', '0');
+        if (on) ensureNotifPermission();
         applyFajr();
         if (window.__rescheduleAlarms) window.__rescheduleAlarms();
-        if (typeof toast === 'function') toast(on ? 'Sabah namazı alarmı açıldı' : 'Sabah namazı alarmı kapatıldı', 'fa-bell');
+        if (typeof toast === 'function') toast(on ? ('Sabah alarmı kuruldu' + (fajrWhen() ? ': ' + fajrWhen() : '')) : 'Sabah namazı alarmı kapatıldı', 'fa-bell');
         window.refreshDiag && window.refreshDiag();
     };
     window.setFajrOffset = function (v) {
         setLs('fajrOffset', String(v));
         applyFajr();
         if (window.__rescheduleAlarms) window.__rescheduleAlarms();
-        if (typeof toast === 'function') toast(v > 0 ? (v + ' dakika önce alarm') : 'Tam vakitte alarm', 'fa-clock');
+        if (typeof toast === 'function') toast((v > 0 ? (v + ' dakika önce alarm') : 'Tam vakitte alarm') + (fajrWhen() ? ': ' + fajrWhen() : ''), 'fa-clock');
     };
 
     /* ---------- 7) Vurgu rengi ---------- */
@@ -8125,6 +8168,7 @@ html.a11y-contrast .glass-card, html.a11y-contrast .setting-row { border-color: 
         var fns = [];
         try { fns = window.AuraNative ? Object.keys(window.AuraNative) : []; } catch (e) { fns = []; }
         var perm = ('Notification' in window) ? Notification.permission : 'yok';
+        try { if (window.AuraNative && AuraNative.canNotify) perm = AuraNative.canNotify() ? 'granted' : 'kapalı'; } catch (e) {}
         var cnt = ls('lastAlarmCount', '-');
         var at = parseInt(ls('lastAlarmAt', '0'), 10) || 0;
         var html = '';
@@ -8133,11 +8177,11 @@ html.a11y-contrast .glass-card, html.a11y-contrast .setting-row { border-color: 
         html += line('Planlanan alarm', cnt === '-' ? 'bilinmiyor' : cnt, cnt !== '-');
         html += line('Son planlama', at ? new Date(at).toLocaleString('tr-TR') : 'hiç', !!at);
         html += line('Titreşim', fns.indexOf('vibrate') >= 0 ? 'destekli' : 'yok', fns.indexOf('vibrate') >= 0);
-        html += line('Sabah namazı alarmı', ls('fajrAlarm', '0') === '1' ? ('açık' + (parseInt(ls('fajrOffset', '0'), 10) ? ' · ' + ls('fajrOffset') + ' dk önce' : '')) : 'kapalı', null);
+        html += line('Sabah namazı alarmı', ls('fajrAlarm', '0') === '1' ? ('açık' + (fajrWhen() ? ' · ' + fajrWhen() : '')) : 'kapalı', null);
         html += line('Ezan ses dosyası', lastAudioOk === null ? 'denetleniyor…' : (lastAudioOk === true ? 'okunabilir' : 'erişilemedi'), lastAudioOk);
         html += line('Ezan okuyucu', ls('adhanReciter', 'local') === 'local' ? 'gömülü (çevrimdışı)' : ls('adhanReciter'), null);
         html += line('Çevrimdışı ses', Object.keys(window.__offlineBlobs || {}).length + ' dosya', null);
-        html += line('Sürüm', '6.4.1', null);
+        html += line('Sürüm', '6.4.2', null);
         box.innerHTML = html;
         if (lastAudioOk === null) probeAudio(function (ok) { lastAudioOk = ok; window.refreshDiag(); });
     };
@@ -8146,9 +8190,14 @@ html.a11y-contrast .glass-card, html.a11y-contrast .setting-row { border-color: 
         var done = false;
         try {
             if (window.AuraNative && typeof window.AuraNative.scheduleAlarms === 'function') {
-                window.AuraNative.scheduleAlarms(JSON.stringify([{ ts: ts, key: 'test_bildirim', title: 'Test bildirimi', body: '30 saniye sonra geldiyse bildirimler çalışıyor.' }]));
+                ensureNotifPermission();
+                /* Test, kurulu plana eklenir; uygulama kapatılsa da plan bozulmaz. Ezan açıksa ezan da okunur. */
+                var item = { ts: ts, key: adhanEnabled ? 'adhan_test' : 'test_bildirim', title: 'Test bildirimi', body: adhanEnabled ? 'Ezan da okunuyorsa her şey çalışıyor.' : '30 saniye sonra geldiyse bildirimler çalışıyor.' };
+                window.__testAlarm = item;
+                if (alarmsWanted() && lastTimings) window.__rescheduleAlarms();
+                else window.AuraNative.scheduleAlarms(JSON.stringify([item]));
                 done = true;
-                if (typeof toast === 'function') toast('30 sn sonra test bildirimi kuruldu', 'fa-bell');
+                if (typeof toast === 'function') toast('30 sn sonra test gelecek, uygulamayı kapatabilirsin', 'fa-bell');
             }
         } catch (e) {}
         if (!done && ('Notification' in window) && Notification.permission === 'granted') {
@@ -8162,7 +8211,10 @@ html.a11y-contrast .glass-card, html.a11y-contrast .setting-row { border-color: 
 
     /* ---------- başlat ---------- */
     function init() {
-        applyFajr(); applyBigText(); applyContrast(); applyAria();
+        applyFajr(); applyBigText();
+        /* Yedekten dönen ya da güncellenen kurulumda ayar açık ama izin yok olabilir */
+        if (alarmsWanted()) setTimeout(ensureNotifPermission, 1500);
+ applyContrast(); applyAria();
         var sp = parseFloat(ls('quranSpeed', '1')) || 1;
         var a = QA(); if (a) a.playbackRate = sp;
         var e1 = $('fp-speed'); if (e1) e1.textContent = sp + '×';
