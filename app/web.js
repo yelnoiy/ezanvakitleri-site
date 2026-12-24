@@ -62,7 +62,7 @@
   note('tts-toggle', 'Uygulama açıkken vakti sesli bildir ("Öğle vakti girdi")');
   var seg = row(document.querySelector('.remind-seg'));
   if (seg && seg.children[1]) seg.children[1].textContent = 'Uygulama açıkken kaç dakika önce hatırlatılsın?';
-  function version() { var v = document.querySelector('.version-pill'); if (v) v.innerHTML = '<i class="fa-solid fa-star"></i> ezanvakitleri v6.4.2 · Web'; }
+  function version() { var v = document.querySelector('.version-pill'); if (v) v.innerHTML = '<i class="fa-solid fa-star"></i> ezanvakitleri v6.4.3 · Web'; }
   version(); setTimeout(version, 1500);
 
   var toggle = window.toggleNotifications;
@@ -79,7 +79,7 @@
         var data = {};
         BACKUP_KEYS.forEach(function (k) { var v = localStorage.getItem(k); if (v !== null) data[k] = v; });
         var now = new Date().toISOString();
-        var file = new File([JSON.stringify({ app: 'ezanvakitleri', version: '6.4.2', exportedAt: now, data: data }, null, 2)], 'ezanvakitleri-yedek-' + now.slice(0, 10) + '.json', { type: 'application/json' });
+        var file = new File([JSON.stringify({ app: 'ezanvakitleri', version: '6.4.3', exportedAt: now, data: data }, null, 2)], 'ezanvakitleri-yedek-' + now.slice(0, 10) + '.json', { type: 'application/json' });
         if (navigator.canShare({ files: [file] })) { navigator.share({ files: [file] }).catch(function () {}); return; }
       }
     } catch (e) {}

@@ -1,12 +1,13 @@
 /* Uygulamayı telefona kaydeder; internet yokken de açılır.
    Dosyalardan biri değişince SURUM'u artır. */
-const SURUM = 'ezan-7-4';
+const SURUM = 'ezan-7-5';
 const DOSYALAR = [
   "./",
   "web.css",
   "web.js",
   "remake.css",
   "remake.js",
+  "guncelle.js",
   "zikir.js",
   "vendor/adhan.min.js",
   "manifest.json",
