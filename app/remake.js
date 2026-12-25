@@ -19,7 +19,7 @@
     var p = ring.getPointAtLength(len * (1 - off / 754));
     orb.setAttribute('transform', 'translate(' + p.x.toFixed(1) + ' ' + p.y.toFixed(1) + ')');
     var on = document.querySelector('.vakit-box.active'), k = on ? on.id : '';
-    var night = k === 'v-Fajr' || k === 'v-Sunrise' || k === 'v-Isha';
+    var night = k === 'v-Fajr' || k === 'v-Sabah' || k === 'v-Sunrise' || k === 'v-Isha';
     $('gunes').style.display = night ? 'none' : ''; $('ay').style.display = night ? '' : 'none';
   }
   new MutationObserver(move).observe(ring, { attributes: true, attributeFilter: ['style'] });
@@ -71,4 +71,20 @@
     Object.keys(panes).forEach(function (x) { panes[x].hidden = x !== k; });
   }
   group('ezan');
+})();
+
+/* Uygulama açıkken okunan ezanı telefonu ters çevirerek ya da ekranı kapatarak sustur.
+   Uygulama kapalıyken aynısını android/AdhanService.java yapar. */
+(function () {
+  'use strict';
+  var down = 0, up = false;
+  function playing() { var a = window.__adhanAudio; return a && !a.paused && !a.ended; }
+  if (window.AuraNative) document.addEventListener('visibilitychange', function () { if (document.hidden && playing()) window.stopAdhan(); });
+  addEventListener('devicemotion', function (e) {
+    if (!playing()) { down = 0; up = false; return; }
+    var g = e.accelerationIncludingGravity; if (!g || g.z === null) return;
+    if (g.z > -4) up = true;
+    if (!(g.z < -7.5 && Math.abs(g.x) < 4 && Math.abs(g.y) < 4)) { down = 0; return; }
+    if (!down) down = Date.now(); else if (up && Date.now() - down > 400) { up = false; window.stopAdhan(); }
+  });
 })();

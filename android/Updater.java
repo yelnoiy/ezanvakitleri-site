@@ -63,6 +63,7 @@ public final class Updater extends BroadcastReceiver {
 
     static void resumed(Activity a) {
         visible = true;
+        AdhanService.opened(a, a.getIntent());
         screen = new WeakReference<Activity>(a);
         if (waitingPermission) {
             waitingPermission = false;

@@ -1,6 +1,6 @@
 /* Uygulamayı telefona kaydeder; internet yokken de açılır.
    Dosyalardan biri değişince SURUM'u artır. */
-const SURUM = 'ezan-7-5';
+const SURUM = 'ezan-7-6';
 const DOSYALAR = [
   "./",
   "web.css",
